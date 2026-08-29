@@ -2,24 +2,29 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            // 1. Tabel Master/Parent (Tidak memiliki Foreign Key)
+            UserSeeder::class,
+            TaksonomiSeeder::class,
+            TingkatBisaSeeder::class,
+            CaraBerkembangBiakSeeder::class,
+            AlatRescueSeeder::class,
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            // 2. Tabel Utama & Relasi Terikat (Memiliki Foreign Key ke Master)
+            PenangananGigitanSeeder::class, // Terhubung ke TingkatBisa
+            UlarSeeder::class,              // Terhubung ke Taksonomi, TingkatBisa, CaraBerkembangBiak, User
+
+            // 3. Tabel Detail & Pivot (Terhubung ke Ular)
+            CiriFisikSeeder::class,
+            HabitatSeeder::class,
+            GaleriSeeder::class,
+            UlarAlatRescueSeeder::class,    // Tabel Pivot Ular & AlatRescue
         ]);
     }
 }

@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class CaraBerkembangBiak extends Model
+{
+    protected $table   = 'cara_berkembang_biaks';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'tipe_reproduksi',
+        'deskripsi',
+    ];
+
+    public function ular(): HasMany
+    {
+        return $this->hasMany(Ular::class, 'reproduksi_id');
+    }
+}
