@@ -1,0 +1,95 @@
+@extends('layouts.app')
+
+@content
+<div class="flex justify-between items-center mb-6">
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800">Management Data Ular</h2>
+        <p class="text-sm text-gray-500">Daftar seluruh spesies ular terdaftar dalam sistem.</p>
+    </div>
+    <a href="{{ route('management.ular.create') }}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-medium shadow-sm">
+        + Tambah Ular Baru
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <table class="w-full text-left border-collapse">
+        <thead>
+            <tr class="bg-slate-50 border-b border-gray-200 text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th class="p-4">ID</th>
+                <th class="p-4">Nama Lokal</th>
+                <th class="p-4">Nama Ilmiah</th>
+                <th class="p-4">Tingkat Bisa</th>
+                <th class="p-4">Status Konservasi</th>
+                <th class="p-4 text-center">Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="ular-table-body" class="divide-y divide-gray-200 text-sm">
+            @forelse($ulars as $ular)
+            <tr id="ular-row-{{ $ular->id }}" class="hover:bg-slate-50 transition">
+                <td class="p-4 font-mono text-gray-500">{{ $ular->id }}</td>
+                <td class="p-4 font-semibold text-gray-900">{{ $ular->nama_lokal }}</td>
+                <td class="p-4 italic text-gray-600">{{ $ular->nama_ilmiah }}</td>
+                <td class="p-4">
+                    <span class="px-2 py-1 rounded-full text-xs font-bold 
+                        {{ $ular->tingkatBisa->kategori === 'BERBISA TINGGI' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
+                        {{ $ular->tingkatBisa->kategori ?? '-' }}
+                    </span>
+                </td>
+                <td class="p-4 font-medium">{{ $ular->status_konservasi }}</td>
+                <td class="p-4 text-center space-x-2">
+                    <a href="{{ route('management.ular.show', $ular->id) }}" class="text-blue-600 hover:underline">Detail</a>
+                    <a href="{{ route('management.ular.edit', $ular->id) }}" class="text-amber-600 hover:underline">Edit</a>
+                </td>
+            </tr>
+            @empty
+            <tr>
+                <td colspan="6" class="p-6 text-center text-gray-500">Belum ada data ular.</td>
+            </tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
+
+@endcontent
+
+@push('scripts')
+<script>
+    /**
+     * Callback JavaScript yang dipanggil saat WebSocket menerima event broadcasting
+     */
+    window.onRealtimeUpdate = function(event) {
+        // Cek apakah update ditujukan untuk modul 'ular'
+        if (event.module === 'ular') {
+            const tableBody = document.getElementById('ular-table-body');
+
+            if (event.action === 'created') {
+                // Tambahkan baris baru ke tabel secara dinamis tanpa refresh halaman
+                const newRow = `
+                    <tr id="ular-row-${event.data.id}" class="bg-emerald-50 hover:bg-slate-50 transition">
+                        <td class="p-4 font-mono text-gray-500">${event.data.id}</td>
+                        <td class="p-4 font-semibold text-gray-900">${event.data.nama_lokal}</td>
+                        <td class="p-4 italic text-gray-600">${event.data.nama_ilmiah}</td>
+                        <td class="p-4"><span class="px-2 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">Baru Ditambahkan</span></td>
+                        <td class="p-4 font-medium">${event.data.status_konservasi}</td>
+                        <td class="p-4 text-center">
+                            <a href="/management/ular/${event.data.id}" class="text-blue-600 hover:underline">Detail</a>
+                        </td>
+                    </tr>
+                `;
+                tableBody.insertAdjacentHTML('afterbegin', newRow);
+            } 
+            else if (event.action === 'deleted') {
+                // Hapus elemen baris dari DOM secara halus
+                const existingRow = document.getElementById(`ular-row-${event.data.id}`);
+                if (existingRow) {
+                    existingRow.remove();
+                }
+            } 
+            else if (event.action === 'updated') {
+                // Dalam skenario sederhana, lakukan penandaan atau perbarui baris yang cocok
+                window.location.reload(); 
+            }
+        }
+    };
+</script>
+@endpush

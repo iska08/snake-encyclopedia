@@ -2,25 +2,17 @@
 
 namespace App\Models\Management;
 
-use App\Models\Management\CiriFisik;
-use App\Models\Management\Galeri;
-use App\Models\Management\Habitat;
-use App\Models\Management\UlarAlatRescue;
-use App\Models\Rescue\AlatRescue;
-use App\Models\Taxonomy\CaraBerkembangBiak;
+use Illuminate\Database\Eloquent\Model;
 use App\Models\Taxonomy\Taksonomi;
 use App\Models\Taxonomy\TingkatBisa;
-use App\Models\User;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use App\Models\Taxonomy\CaraBerkembangBiak;
+use App\Models\Rescue\AlatRescue;
+use App\Models\Rescue\UlarAlatRescue;
 
 class Ular extends Model
 {
     protected $table = 'ulars';
-
+    
     protected $fillable = [
         'taksonomi_id',
         'tingkat_bisa_id',
@@ -30,45 +22,40 @@ class Ular extends Model
         'nama_ilmiah',
         'nama_inggris',
         'status_konservasi',
-        'deskripsi_umum',
+        'deskripsi_umum'
     ];
 
-    public function taksonomi(): BelongsTo
+    public function taksonomi()
     {
         return $this->belongsTo(Taksonomi::class, 'taksonomi_id');
     }
 
-    public function tingkatBisa(): BelongsTo
+    public function tingkatBisa()
     {
         return $this->belongsTo(TingkatBisa::class, 'tingkat_bisa_id');
     }
 
-    public function reproduksi(): BelongsTo
+    public function caraBerkembangBiak()
     {
         return $this->belongsTo(CaraBerkembangBiak::class, 'reproduksi_id');
     }
 
-    public function author(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'author_id');
-    }
-
-    public function ciriFisik(): HasOne
+    public function ciriFisik()
     {
         return $this->hasOne(CiriFisik::class, 'ular_id');
     }
 
-    public function habitat(): HasOne
+    public function habitat()
     {
         return $this->hasOne(Habitat::class, 'ular_id');
     }
 
-    public function galeri(): HasMany
+    public function galeris()
     {
         return $this->hasMany(Galeri::class, 'ular_id');
     }
 
-    public function alatRescue(): BelongsToMany
+    public function alatRescues()
     {
         return $this->belongsToMany(AlatRescue::class, 'ular_alat_rescue', 'ular_id', 'alat_id')->using(UlarAlatRescue::class);
     }

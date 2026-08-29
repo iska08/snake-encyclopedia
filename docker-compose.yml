@@ -7,6 +7,8 @@ services:
     restart: unless-stopped
     tty: true
     working_dir: /var/www
+    ports:
+      - "8080:8080" # Port WebSocket Reverb
     volumes:
       - .:/var/www
     networks:
@@ -18,7 +20,7 @@ services:
     restart: unless-stopped
     tty: true
     ports:
-      - "80:80" # Diubah ke port 80 agar bisa diakses tanpa port di browser
+      - "80:80" # Web App Utama (Nginx)
     volumes:
       - .:/var/www
       - ./nginx/conf.d/:/etc/nginx/conf.d/
@@ -45,7 +47,7 @@ services:
     container_name: snake_encyclopedia_pma
     restart: unless-stopped
     ports:
-      - "8080:80" # Ditempatkan di port 8080 khusus untuk UI DB
+      - "8081:80" # Diubah ke 8081 agar port 8080 bebas dipakai oleh Reverb
     environment:
       PMA_HOST: db
       MYSQL_ROOT_PASSWORD: rootpassword

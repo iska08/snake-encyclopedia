@@ -1,0 +1,158 @@
+stages:
+  - setup
+  - dependencies
+  - test
+  - deploy
+  - post_deploy
+
+variables:
+  IMAGE_PHP: "php:8.3-fpm"
+  MYSQL_DATABASE: "snake_encyclopedia_test"
+  MYSQL_ROOT_PASSWORD: "rootpassword"
+  MYSQL_USER: "snakeuser"
+  MYSQL_PASSWORD: "userpassword"
+  DB_HOST: "mysql"
+  DB_PORT: "3306"
+  DB_CONNECTION: "mysql"
+  BROADCAST_CONNECTION: "reverb"
+  REVERB_APP_ID: "123456"
+  REVERB_APP_KEY: "snakekey123"
+  REVERB_APP_SECRET: "snakesecret123"
+  REVERB_HOST: "0.0.0.0"
+  REVERB_PORT: "8080"
+  REVERB_SCHEME: "http"
+
+# Cache dependensi composer dan node agar alur CI/CD berjalan lebih cepat
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - vendor/
+    - node_modules/
+    - ~/.composer/cache
+
+# -----------------------------------------------------------------------------
+# 1. SETUP ENVIRONMENT FILES
+# -----------------------------------------------------------------------------
+setup_environment:
+  stage: setup
+  image: $IMAGE_PHP
+  script:
+    - echo "=== SETTING UP ENVIRONMENT FILES ==="
+    - if [ -f .env.example ]; then cp .env.example .env; else echo "Creating empty .env file"; touch .env; fi
+    # Suntikkan variabel environment ke file .env
+    - echo "APP_ENV=testing" >> .env
+    - echo "APP_KEY=" >> .env
+    - echo "DB_CONNECTION=${DB_CONNECTION}" >> .env
+    - echo "DB_HOST=${DB_HOST}" >> .env
+    - echo "DB_PORT=${DB_PORT}" >> .env
+    - echo "DB_DATABASE=${MYSQL_DATABASE}" >> .env
+    - echo "DB_USERNAME=${MYSQL_USER}" >> .env
+    - echo "DB_PASSWORD=${MYSQL_PASSWORD}" >> .env
+    - echo "BROADCAST_CONNECTION=${BROADCAST_CONNECTION}" >> .env
+    - echo "REVERB_APP_ID=${REVERB_APP_ID}" >> .env
+    - echo "REVERB_APP_KEY=${REVERB_APP_KEY}" >> .env
+    - echo "REVERB_APP_SECRET=${REVERB_APP_SECRET}" >> .env
+    - echo "REVERB_HOST=${REVERB_HOST}" >> .env
+    - echo "REVERB_PORT=${REVERB_PORT}" >> .env
+    - echo "REVERB_SCHEME=${REVERB_SCHEME}" >> .env
+  artifacts:
+    paths:
+      - .env
+    expire_in: 1 days
+
+# -----------------------------------------------------------------------------
+# 2. INSTALL DEPENDENCIES (PHP & NODE JS)
+# -----------------------------------------------------------------------------
+install_dependencies:
+  stage: dependencies
+  image: $IMAGE_PHP
+  before_script:
+    - apt-get update -yqq
+    - apt-get install -yqq libpng-dev libjpeg62-turbo-dev libfreetype6-dev libzip-dev zip unzip git curl
+    - docker-php-ext-install pdo_mysql zip bcmath gd
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+  script:
+    - echo "=== INSTALLING COMPOSER DEPENDENCIES ==="
+    - composer install --prefer-dist --no-interaction --optimize-autoloader
+    - echo "=== GENERATING APPLICATION KEY ==="
+    - php artisan key:generate
+  artifacts:
+    paths:
+      - vendor/
+      - .env
+    expire_in: 1 days
+
+# -----------------------------------------------------------------------------
+# 3. TEST & DATABASE MIGRATION
+# -----------------------------------------------------------------------------
+run_tests:
+  stage: test
+  image: $IMAGE_PHP
+  services:
+    - name: mysql:8.0
+      alias: mysql
+  variables:
+    MYSQL_ALLOW_EMPTY_PASSWORD: "false"
+  before_script:
+    - apt-get update -yqq
+    - apt-get install -yqq libpng-dev libzip-dev zip unzip git
+    - docker-php-ext-install pdo_mysql zip bcmath gd
+  script:
+    - echo "=== RUNNING DATABASE MIGRATIONS & SEEDERS ==="
+    - php artisan config:clear
+    - php artisan migrate:fresh --seed --force
+    - echo "=== EXECUTING AUTOMATED TESTS (PHPUNIT / PEST) ==="
+    - vendor/bin/phpunit
+
+# -----------------------------------------------------------------------------
+# 4. DEPLOYMENT TO PRODUCTION / STAGING SERVER
+# -----------------------------------------------------------------------------
+deploy_staging:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client bash
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -H $SERVER_HOST >> ~/.ssh/known_hosts
+  script:
+    - echo "=== DEPLOYING TO REMOTE SERVER ==="
+    - ssh $SERVER_USER@$SERVER_HOST "cd $WORK_DIR && git pull origin main"
+    - ssh $SERVER_USER@$SERVER_HOST "cd $WORK_DIR && docker compose exec -T app composer install --no-dev --optimize-autoloader"
+    - ssh $SERVER_USER@$SERVER_HOST "cd $WORK_DIR && docker compose exec -T app php artisan migrate --force"
+    - ssh $SERVER_USER@$SERVER_HOST "cd $WORK_DIR && docker compose exec -T app php artisan config:cache"
+    - ssh $SERVER_USER@$SERVER_HOST "cd $WORK_DIR && docker compose exec -T app php artisan route:cache"
+    - ssh $SERVER_USER@$SERVER_HOST "cd $WORK_DIR && docker compose exec -T app php artisan view:cache"
+  only:
+    - main
+    - master
+
+# -----------------------------------------------------------------------------
+# 5. POST-DEPLOYMENT & CRON JOBS SETUP
+# -----------------------------------------------------------------------------
+setup_cron_and_services:
+  stage: post_deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client bash
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -H $SERVER_HOST >> ~/.ssh/known_hosts
+  script:
+    - echo "=== RESTARTING LARAVEL REVERB WEBSOCKET SERVICE ==="
+    - ssh $SERVER_USER@$SERVER_HOST "cd $WORK_DIR && docker compose restart app"
+    
+    - echo "=== SETTING UP CRON JOBS FOR LARAVEL SCHEDULE ==="
+    # Memastikan Cron Job scheduler Laravel terdaftar di Crontab Server Host
+    - |
+      CRON_JOB="* * * * * cd $WORK_DIR && docker compose exec -T app php artisan schedule:run >> /dev/null 2>&1"
+      ssh $SERVER_USER@$SERVER_HOST "(crontab -l 2>/dev/null | grep -v 'schedule:run'; echo \"$CRON_JOB\") | crontab -"
+      
+    - echo "=== CRON JOB AND REVERB SERVICES SUCCESSFULLY CONFIGURED ==="
+  only:
+    - main
+    - master

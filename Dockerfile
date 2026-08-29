@@ -32,5 +32,10 @@ COPY . /var/www
 # Atur permission storage & cache
 RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
 
-EXPOSE 9000
-CMD ["php-fpm"]
+# Atur permission executable untuk entrypoint script
+RUN chmod +x /var/www/docker-entrypoint.sh
+
+# Expose Port PHP-FPM (9000) dan Reverb WebSocket (8080)
+EXPOSE 9000 8080
+
+ENTRYPOINT ["/var/www/docker-entrypoint.sh"]
