@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\Seeders\Rescue;
 
 use Illuminate\Database\Seeder;
-use App\Models\UlarAlatRescue;
+use App\Models\Rescue\UlarAlatRescue;
 
 class UlarAlatRescueSeeder extends Seeder
 {

@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\Seeders\Management;
 
 use Illuminate\Database\Seeder;
-use App\Models\Galeri;
+use App\Models\Management\Galeri;
 
 class GaleriSeeder extends Seeder
 {

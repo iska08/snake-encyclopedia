@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\Seeders\Management;
 
 use Illuminate\Database\Seeder;
-use App\Models\CiriFisik;
+use App\Models\Management\CiriFisik;
 
 class CiriFisikSeeder extends Seeder
 {

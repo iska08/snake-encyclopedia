@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\Seeders\Taxonomy;
 
 use Illuminate\Database\Seeder;
-use App\Models\TingkatBisa;
+use App\Models\Taxonomy\TingkatBisa;
 
 class TingkatBisaSeeder extends Seeder
 {

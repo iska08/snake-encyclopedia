@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Rescue;
 
 use Illuminate\Database\Eloquent\Relations\Pivot;
 

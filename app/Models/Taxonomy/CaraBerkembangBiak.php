@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Taxonomy;
 
+use App\Models\Management\Ular;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 

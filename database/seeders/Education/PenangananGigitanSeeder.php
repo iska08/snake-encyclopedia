@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\Seeders\Education;
 
 use Illuminate\Database\Seeder;
-use App\Models\PenangananGigitan;
+use App\Models\Education\PenangananGigitan;
 
 class PenangananGigitanSeeder extends Seeder
 {

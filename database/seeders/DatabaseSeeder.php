@@ -11,20 +11,20 @@ class DatabaseSeeder extends Seeder
         $this->call([
             // 1. Tabel Master/Parent (Tidak memiliki Foreign Key)
             UserSeeder::class,
-            TaksonomiSeeder::class,
-            TingkatBisaSeeder::class,
-            CaraBerkembangBiakSeeder::class,
-            AlatRescueSeeder::class,
+            \Database\Seeders\Taxonomy\TaksonomiSeeder::class,
+            \Database\Seeders\Taxonomy\TingkatBisaSeeder::class,
+            \Database\Seeders\Taxonomy\CaraBerkembangBiakSeeder::class,
+            \Database\Seeders\Rescue\AlatRescueSeeder::class,
 
             // 2. Tabel Utama & Relasi Terikat (Memiliki Foreign Key ke Master)
-            PenangananGigitanSeeder::class, // Terhubung ke TingkatBisa
-            UlarSeeder::class,              // Terhubung ke Taksonomi, TingkatBisa, CaraBerkembangBiak, User
+            \Database\Seeders\Education\PenangananGigitanSeeder::class, // Terhubung ke TingkatBisa
+            \Database\Seeders\Management\UlarSeeder::class,             // Terhubung ke Taksonomi, TingkatBisa, CaraBerkembangBiak, User
 
             // 3. Tabel Detail & Pivot (Terhubung ke Ular)
-            CiriFisikSeeder::class,
-            HabitatSeeder::class,
-            GaleriSeeder::class,
-            UlarAlatRescueSeeder::class,    // Tabel Pivot Ular & AlatRescue
+            \Database\Seeders\Management\CiriFisikSeeder::class,
+            \Database\Seeders\Management\HabitatSeeder::class,
+            \Database\Seeders\Management\GaleriSeeder::class,
+            \Database\Seeders\Rescue\UlarAlatRescueSeeder::class,    // Tabel Pivot Ular & AlatRescue
         ]);
     }
 }

@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\Seeders\Taxonomy;
 
 use Illuminate\Database\Seeder;
-use App\Models\CaraBerkembangBiak;
+use App\Models\Taxonomy\CaraBerkembangBiak;
 
 class CaraBerkembangBiakSeeder extends Seeder
 {

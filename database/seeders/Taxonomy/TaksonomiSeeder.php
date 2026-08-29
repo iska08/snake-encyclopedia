@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Seeders;
+namespace Database\Seeders\Taxonomy;
 
 use Illuminate\Database\Seeder;
-use App\Models\Taksonomi;
+use App\Models\Taxonomy\Taksonomi;
 
 class TaksonomiSeeder extends Seeder
 {

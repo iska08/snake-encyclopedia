@@ -1,7 +1,16 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Management;
 
+use App\Models\Management\CiriFisik;
+use App\Models\Management\Galeri;
+use App\Models\Management\Habitat;
+use App\Models\Management\UlarAlatRescue;
+use App\Models\Rescue\AlatRescue;
+use App\Models\Taxonomy\CaraBerkembangBiak;
+use App\Models\Taxonomy\Taksonomi;
+use App\Models\Taxonomy\TingkatBisa;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;

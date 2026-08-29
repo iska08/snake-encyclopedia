@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Rescue;
 
+use App\Models\Management\Ular;
+use App\Models\Management\UlarAlatRescue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 

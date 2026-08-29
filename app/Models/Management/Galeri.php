@@ -1,24 +1,26 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Management;
 
+use App\Models\Management\Ular;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class CiriFisik extends Model
+class Galeri extends Model
 {
-    protected $table   = 'ciri_fisiks';
+    protected $table   = 'galeris';
     public $timestamps = false;
 
     protected $fillable = [
         'ular_id',
-        'panjang_rata_rata_cm',
-        'panjang_maksimum_cm',
-        'warna_dominan',
-        'pola_tubuh',
-        'bentuk_kepala',
-        'bentuk_pupil',
-        'ciri_khas_lain',
+        'url_gambar',
+        'caption',
+        'fotografer',
+        'is_thumbnail',
+    ];
+
+    protected $casts = [
+        'is_thumbnail' => 'boolean',
     ];
 
     public function ular(): BelongsTo
