@@ -2,17 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use Notifiable;
 
-    protected $table   = 'users';
-    public $timestamps = false;
+    public $timestamps = false; // Menggunakan custom created_at tanpa updated_at
 
     protected $fillable = [
         'username',
@@ -25,13 +22,18 @@ class User extends Authenticatable
         'password_hash',
     ];
 
+    // Memberitahu Laravel untuk memakai password_hash untuk autentikasi
     public function getAuthPassword()
     {
         return $this->password_hash;
     }
 
-    public function ular(): HasMany
+    // Helper pengecekan role
+    public function hasRole(array|string $roles): bool
     {
-        return $this->hasMany(Ular::class, 'author_id');
+        if (is_array($roles)) {
+            return in_array($this->role, $roles);
+        }
+        return $this->role === $roles;
     }
 }

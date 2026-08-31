@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@utility bg-auth-gradient {
+    background-color: #020617; /* slate-950 */
+}
+
+@utility glow-emerald {
+    background-color: rgba(5, 150, 105, 0.2);
+    filter: blur(64px);
+}
+
+@utility glow-teal {
+    background-color: rgba(13, 148, 136, 0.1);
+    filter: blur(64px);
+}

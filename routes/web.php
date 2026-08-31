@@ -1,64 +1,42 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-// Import Controller Berdasarkan Namespace Modul
-use App\Http\Controllers\Taxonomy\TaksonomiController;
-use App\Http\Controllers\Taxonomy\TingkatBisaController;
-use App\Http\Controllers\Taxonomy\CaraBerkembangBiakController;
-
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Management\UlarController;
-use App\Http\Controllers\Management\CiriFisikController;
-use App\Http\Controllers\Management\HabitatController;
-use App\Http\Controllers\Management\GaleriController;
 
-use App\Http\Controllers\Rescue\AlatRescueController;
-use App\Http\Controllers\Rescue\UlarAlatRescueController;
+// Public Route
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-use App\Http\Controllers\Education\PenangananGigitanController;
-
-Route::get('/', function () {
-    return redirect()->route('management.ular.index');
+// Guest Only Route
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login']);
 });
 
-/*
-|--------------------------------------------------------------------------
-| 1. Modul Taxonomy (Master Data Taksonomi)
-|--------------------------------------------------------------------------
-*/
-Route::prefix('taxonomy')->name('taxonomy.')->group(function () {
-    Route::resource('taksonomi', TaksonomiController::class);
-    Route::resource('tingkat-bisa', TingkatBisaController::class);
-    Route::resource('cara-berkembang-biak', CaraBerkembangBiakController::class);
-});
+// Authenticated Route
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-/*
-|--------------------------------------------------------------------------
-| 2. Modul Management (Data Utama Ular & Attributes)
-|--------------------------------------------------------------------------
-*/
-Route::prefix('management')->name('management.')->group(function () {
-    Route::resource('ular', UlarController::class);
-    Route::resource('ciri-fisik', CiriFisikController::class);
-    Route::resource('habitat', HabitatController::class);
-    Route::resource('galeri', GaleriController::class);
-});
+    // Manajemen Ular dengan Pembatasan Role
+    Route::prefix('management')->name('management.')->group(function () {
+        // Semua user terautentikasi (admin, editor, contributor) bisa lihat & tambah
+        Route::get('/ular', [UlarController::class, 'index'])->name('ular.index');
+        Route::get('/ular/create', [UlarController::class, 'create'])->name('ular.create');
+        Route::post('/ular', [UlarController::class, 'store'])->name('ular.store');
+        Route::get('/ular/{ular}', [UlarController::class, 'show'])->name('ular.show');
 
-/*
-|--------------------------------------------------------------------------
-| 3. Modul Rescue (Peralatan & Relasi Rescue)
-|--------------------------------------------------------------------------
-*/
-Route::prefix('rescue')->name('rescue.')->group(function () {
-    Route::resource('alat-rescue', AlatRescueController::class);
-    Route::resource('ular-alat-rescue', UlarAlatRescueController::class);
-});
+        // Hanya Admin & Editor yang bisa Edit dan Hapus
+        Route::middleware('role:admin,editor')->group(function () {
+            Route::get('/ular/{ular}/edit', [UlarController::class, 'edit'])->name('ular.edit');
+            Route::put('/ular/{ular}', [UlarController::class, 'update'])->name('ular.update');
+        });
 
-/*
-|--------------------------------------------------------------------------
-| 4. Modul Education (Penanganan Medis & Gigitan)
-|--------------------------------------------------------------------------
-*/
-Route::prefix('education')->name('education.')->group(function () {
-    Route::resource('penanganan-gigitan', PenangananGigitanController::class);
+        // Hanya Admin yang bisa Hapus Permanen
+        Route::middleware('role:admin')->group(function () {
+            Route::delete('/ular/{ular}', [UlarController::class, 'destroy'])->name('ular.destroy');
+        });
+    });
 });
