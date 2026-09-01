@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@utility sidebar-container {
+    background-color: var(--color-slate-900);
+    border-right: 1px solid var(--color-slate-800);
+}
+
+@utility sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-slate-400);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+@utility sidebar-link-active {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--color-emerald-400);
+    font-weight: 500;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}

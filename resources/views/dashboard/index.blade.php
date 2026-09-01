@@ -15,84 +15,17 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex font-['Plus_Jakarta_Sans']">
 
-    <!-- Sidebar Navbar -->
-    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between hidden md:flex shrink-0">
-        <div>
-            <!-- App Logo -->
-            <div class="p-6 border-b border-slate-800 flex items-center gap-3">
-                <span class="text-3xl">🐍</span>
-                <div>
-                    <h2 class="font-bold text-base text-white leading-tight">Snake Pedia</h2>
-                    <span class="text-xs text-slate-400">Management Panel</span>
-                </div>
-            </div>
+    <!-- Include Sidebar -->
+    @include('layouts.sidebar')
 
-            <!-- Profile Info Card -->
-            <div class="p-4 bg-slate-950/50 m-4 rounded-xl border border-slate-800/60 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold flex items-center justify-center uppercase shrink-0">
-                    {{ substr(auth()->user()->username ?? 'U', 0, 1) }}
-                </div>
-                <div class="overflow-hidden">
-                    <p class="font-semibold text-sm text-white truncate">{{ auth()->user()->username ?? 'Admin' }}</p>
-                    <span class="inline-block px-2 py-0.5 text-[10px] font-semibold rounded bg-emerald-500/10 text-emerald-400 uppercase tracking-wider border border-emerald-500/20">
-                        {{ auth()->user()->role ?? 'Administrator' }}
-                    </span>
-                </div>
-            </div>
-
-            <!-- Navigation Links -->
-            <nav class="px-4 space-y-1 mt-2">
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-500/10 text-emerald-400 font-medium border border-emerald-500/20 text-sm">
-                    <span>📊</span>
-                    <span>Dashboard</span>
-                </a>
-
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors text-sm">
-                    <span>🐍</span>
-                    <span>Kelola Data Ular</span>
-                </a>
-
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors text-sm">
-                    <span>🏷️</span>
-                    <span>Kategori & Famili</span>
-                </a>
-
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 transition-colors text-sm">
-                    <span>🏥</span>
-                    <span>Pertolongan Pertama</span>
-                </a>
-            </nav>
-        </div>
-
-        <!-- Logout Action -->
-        <div class="p-4 border-t border-slate-800">
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-400 hover:bg-red-500/10 rounded-xl transition-colors">
-                    <span>🚪</span>
-                    <span>Keluar (Logout)</span>
-                </button>
-            </form>
-        </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+    <!-- Main Container -->
+    <main class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto">
         
-        <!-- Header Topbar -->
-        <header class="h-16 border-b border-slate-800 bg-slate-900/50 backdrop-blur px-6 flex items-center justify-between sticky top-0 z-10">
-            <h1 class="font-bold text-lg text-white">Dashboard Overview</h1>
+        <!-- Include Header -->
+        @include('layouts.header')
 
-            <div class="flex items-center gap-3">
-                <a href="{{ route('home') }}" target="_blank" class="px-3.5 py-1.5 text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors flex items-center gap-2">
-                    <span>🌐</span>
-                    <span>Buka Portal Utama</span>
-                </a>
-            </div>
-        </header>
-
-        <!-- Dashboard Body -->
-        <div class="p-6 md:p-8 space-y-8">
+        <!-- Dashboard Body Content -->
+        <div class="p-6 md:p-8 space-y-8 flex-1">
 
             <!-- Welcome Banner -->
             <div class="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/20 relative overflow-hidden">
@@ -154,7 +87,14 @@
             </div>
 
         </div>
+
+        <!-- Include Footer -->
+        @include('layouts.footer')
+
     </main>
+
+    <!-- Include Toggle Modal Logout -->
+    @include('layouts.modal-logout')
 
 </body>
 </html>

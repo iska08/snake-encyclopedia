@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "./components/sidebar.css";
+@import "./components/header.css";
+@import "./components/footer.css";
+@import "./components/modal.css";
 
 @utility bg-slate-card {
     background-color: rgba(15, 23, 42, 0.6);

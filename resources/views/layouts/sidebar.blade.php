@@ -1,0 +1,51 @@
+<aside class="w-64 sidebar-container flex flex-col justify-between hidden md:flex shrink-0">
+    <div>
+        <div class="p-6 border-b border-slate-800 flex items-center gap-3">
+            <span class="text-3xl">🐍</span>
+            <div>
+                <h2 class="font-bold text-base text-white leading-tight">Snake Pedia</h2>
+                <span class="text-xs text-slate-400">Management Panel</span>
+            </div>
+        </div>
+
+        <div class="p-4 bg-slate-950/50 m-4 rounded-xl border border-slate-800/60 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold flex items-center justify-center uppercase shrink-0">
+                {{ substr(auth()->user()->username ?? 'U', 0, 1) }}
+            </div>
+            <div class="overflow-hidden">
+                <p class="font-semibold text-sm text-white truncate">{{ auth()->user()->username ?? 'Admin' }}</p>
+                <span class="inline-block px-2 py-0.5 text-[10px] font-semibold rounded bg-emerald-500/10 text-emerald-400 uppercase tracking-wider border border-emerald-500/20">
+                    {{ auth()->user()->role ?? 'Administrator' }}
+                </span>
+            </div>
+        </div>
+
+        <nav class="px-4 space-y-1 mt-2">
+            <a href="{{ route('dashboard') }}" class="sidebar-link sidebar-link-active">
+                <span>📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="sidebar-link hover:text-slate-100 hover:bg-slate-800/60">
+                <span>🐍</span>
+                <span>Kelola Data Ular</span>
+            </a>
+            <a href="#" class="sidebar-link hover:text-slate-100 hover:bg-slate-800/60">
+                <span>🏷️</span>
+                <span>Kategori & Famili</span>
+            </a>
+            <a href="#" class="sidebar-link hover:text-slate-100 hover:bg-slate-800/60">
+                <span>🏥</span>
+                <span>Pertolongan Pertama</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="p-4 border-t border-slate-800">
+        <button type="button" 
+                onclick="document.getElementById('logout-modal').classList.remove('hidden')" 
+                class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer">
+            <span>🚪</span>
+            <span>Keluar (Logout)</span>
+        </button>
+    </div>
+</aside>
