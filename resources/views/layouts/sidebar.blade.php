@@ -1,5 +1,6 @@
 <aside class="w-64 sidebar-container flex flex-col justify-between hidden md:flex shrink-0">
     <div>
+        <!-- Logo -->
         <div class="p-6 border-b border-slate-800 flex items-center gap-3">
             <span class="text-3xl">🐍</span>
             <div>
@@ -8,6 +9,7 @@
             </div>
         </div>
 
+        <!-- Profile Ringkas -->
         <div class="p-4 bg-slate-950/50 m-4 rounded-xl border border-slate-800/60 flex items-center gap-3">
             <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold flex items-center justify-center uppercase shrink-0">
                 {{ substr(auth()->user()->username ?? 'U', 0, 1) }}
@@ -20,26 +22,39 @@
             </div>
         </div>
 
+        <!-- Navigasi -->
         <nav class="px-4 space-y-1 mt-2">
-            <a href="{{ route('dashboard') }}" class="sidebar-link sidebar-link-active">
+            <a href="{{ route('dashboard') }}" class="sidebar-link {{ request()->routeIs('dashboard') ? 'sidebar-link-active' : 'hover:text-slate-100 hover:bg-slate-800/60' }}">
                 <span>📊</span>
                 <span>Dashboard</span>
             </a>
+
             <a href="#" class="sidebar-link hover:text-slate-100 hover:bg-slate-800/60">
                 <span>🐍</span>
                 <span>Kelola Data Ular</span>
             </a>
+
             <a href="#" class="sidebar-link hover:text-slate-100 hover:bg-slate-800/60">
                 <span>🏷️</span>
                 <span>Kategori & Famili</span>
             </a>
+
             <a href="#" class="sidebar-link hover:text-slate-100 hover:bg-slate-800/60">
                 <span>🏥</span>
                 <span>Pertolongan Pertama</span>
             </a>
+
+            <!-- Section Pengaturan Sistem -->
+            <div class="sidebar-section-title">Pengaturan</div>
+
+            <a href="{{ route('users.index') }}" class="sidebar-link {{ request()->routeIs('users.*') ? 'sidebar-link-active' : 'hover:text-slate-100 hover:bg-slate-800/60' }}">
+                <span>👥</span>
+                <span>Manajemen User</span>
+            </a>
         </nav>
     </div>
 
+    <!-- Modal Trigger Logout -->
     <div class="p-4 border-t border-slate-800">
         <button type="button" 
                 onclick="document.getElementById('logout-modal').classList.remove('hidden')" 

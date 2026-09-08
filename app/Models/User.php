@@ -12,20 +12,21 @@ class User extends Authenticatable
     public $timestamps = false; // Menggunakan custom created_at tanpa updated_at
 
     protected $fillable = [
+        'name',
         'username',
         'email',
-        'password_hash',
+        'password',
         'role',
     ];
 
     protected $hidden = [
-        'password_hash',
+        'password',
     ];
 
-    // Memberitahu Laravel untuk memakai password_hash untuk autentikasi
+    // Memberitahu Laravel untuk memakai password untuk autentikasi
     public function getAuthPassword()
     {
-        return $this->password_hash;
+        return $this->password;
     }
 
     // Helper pengecekan role
@@ -34,6 +35,7 @@ class User extends Authenticatable
         if (is_array($roles)) {
             return in_array($this->role, $roles);
         }
+
         return $this->role === $roles;
     }
 }
