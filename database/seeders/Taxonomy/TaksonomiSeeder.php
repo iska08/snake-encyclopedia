@@ -2,8 +2,8 @@
 
 namespace Database\Seeders\Taxonomy;
 
-use Illuminate\Database\Seeder;
 use App\Models\Taxonomy\Taksonomi;
+use Illuminate\Database\Seeder;
 
 class TaksonomiSeeder extends Seeder
 {
@@ -12,58 +12,58 @@ class TaksonomiSeeder extends Seeder
         $data = [
             // 1. Kobra Jawa
             [
-                'kerajaan'  => 'Animalia',
-                'filum'     => 'Chordata',
-                'kelas'     => 'Reptilia',
-                'ordo'      => 'Squamata',
-                'subordo'   => 'Serpentes',
-                'famili'    => 'Elapidae',
+                'kerajaan' => 'Animalia',
+                'filum' => 'Chordata',
+                'kelas' => 'Reptilia',
+                'ordo' => 'Squamata',
+                'subordo' => 'Serpentes',
+                'famili' => 'Elapidae',
                 'subfamili' => 'Elapinae',
-                'genus'     => 'Naja'
+                'genus' => 'Naja',
             ],
             // 2. Ular Tanah
             [
-                'kerajaan'  => 'Animalia',
-                'filum'     => 'Chordata',
-                'kelas'     => 'Reptilia',
-                'ordo'      => 'Squamata',
-                'subordo'   => 'Serpentes',
-                'famili'    => 'Viperidae',
+                'kerajaan' => 'Animalia',
+                'filum' => 'Chordata',
+                'kelas' => 'Reptilia',
+                'ordo' => 'Squamata',
+                'subordo' => 'Serpentes',
+                'famili' => 'Viperidae',
                 'subfamili' => 'Crotalinae',
-                'genus'     => 'Calloselasma'
+                'genus' => 'Calloselasma',
             ],
             // 3. Ular Sanca Kembang (Retio)
             [
-                'kerajaan'  => 'Animalia',
-                'filum'     => 'Chordata',
-                'kelas'     => 'Reptilia',
-                'ordo'      => 'Squamata',
-                'subordo'   => 'Serpentes',
-                'famili'    => 'Pythonidae',
+                'kerajaan' => 'Animalia',
+                'filum' => 'Chordata',
+                'kelas' => 'Reptilia',
+                'ordo' => 'Squamata',
+                'subordo' => 'Serpentes',
+                'famili' => 'Pythonidae',
                 'subfamili' => null,
-                'genus'     => 'Malayopython'
+                'genus' => 'Malayopython',
             ],
             // 4. Ular Cincin Emas (Taliwangsa)
             [
-                'kerajaan'  => 'Animalia',
-                'filum'     => 'Chordata',
-                'kelas'     => 'Reptilia',
-                'ordo'      => 'Squamata',
-                'subordo'   => 'Serpentes',
-                'famili'    => 'Colubridae',
+                'kerajaan' => 'Animalia',
+                'filum' => 'Chordata',
+                'kelas' => 'Reptilia',
+                'ordo' => 'Squamata',
+                'subordo' => 'Serpentes',
+                'famili' => 'Colubridae',
                 'subfamili' => 'Colubrinae',
-                'genus'     => 'Boiga'
+                'genus' => 'Boiga',
             ],
             // 5. Ular Hijau Ekor Merah
             [
-                'kerajaan'  => 'Animalia',
-                'filum'     => 'Chordata',
-                'kelas'     => 'Reptilia',
-                'ordo'      => 'Squamata',
-                'subordo'   => 'Serpentes',
-                'famili'    => 'Viperidae',
+                'kerajaan' => 'Animalia',
+                'filum' => 'Chordata',
+                'kelas' => 'Reptilia',
+                'ordo' => 'Squamata',
+                'subordo' => 'Serpentes',
+                'famili' => 'Viperidae',
                 'subfamili' => 'Crotalinae',
-                'genus'     => 'Trimeresurus'
+                'genus' => 'Trimeresurus',
             ],
         ];
 

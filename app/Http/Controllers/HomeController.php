@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Management\Ular;
 use App\Models\Management\Habitat;
+use App\Models\Management\Ular;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -14,7 +14,7 @@ class HomeController extends Controller
     public function index(): View
     {
         $totalSpecies = Ular::count();
-        
+
         // Memfilter berdasarkan kolom 'kategori' pada tabel tingkat_bisas
         $venomousCount = Ular::whereHas('tingkatBisa', function ($query) {
             $query->where('kategori', 'LIKE', '%Tinggi%');

@@ -2,13 +2,13 @@
 
 namespace App\Models\Management;
 
-use App\Models\Management\Ular;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Galeri extends Model
 {
-    protected $table   = 'galeris';
+    protected $table = 'galeris';
+
     public $timestamps = false;
 
     protected $fillable = [

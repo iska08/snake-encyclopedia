@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@utility footer-container {
+.footer-container {
     margin-top: auto;
     border-top: 1px solid rgba(30, 41, 59, 0.8);
     padding: 1rem;

@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CaraBerkembangBiak extends Model
 {
-    protected $table   = 'cara_berkembang_biaks';
+    protected $table = 'cara_berkembang_biaks';
+
     public $timestamps = false;
 
     protected $fillable = [

@@ -9,7 +9,7 @@ use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
 /**
- * Event ini akan dikirim ke Reverb/WebSocket server 
+ * Event ini akan dikirim ke Reverb/WebSocket server
  * setiap kali ada pembaruan data (Create, Update, Delete) pada tabel mana pun.
  */
 class DataUpdatedEvent implements ShouldBroadcast
@@ -27,16 +27,16 @@ class DataUpdatedEvent implements ShouldBroadcast
 
     /**
      * Konstruktor Event.
-     * 
-     * @param string $module Nama modul/tabel
-     * @param string $action Aksi yang dilakukan
-     * @param mixed $data Data terkait
+     *
+     * @param  string  $module  Nama modul/tabel
+     * @param  string  $action  Aksi yang dilakukan
+     * @param  mixed  $data  Data terkait
      */
     public function __construct(string $module, string $action, mixed $data = null)
     {
         $this->module = $module;
         $this->action = $action;
-        $this->data   = $data;
+        $this->data = $data;
     }
 
     /**

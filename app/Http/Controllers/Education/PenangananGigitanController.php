@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Education;
 
+use App\Events\DataUpdatedEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Education\PenangananGigitan;
 use App\Models\Taxonomy\TingkatBisa;
-use App\Events\DataUpdatedEvent;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PenangananGigitanController extends Controller
@@ -18,6 +18,7 @@ class PenangananGigitanController extends Controller
     public function index(): View
     {
         $penanganans = PenangananGigitan::with('tingkatBisa')->get();
+
         return view('education.penanganan-gigitan.index', compact('penanganans'));
     }
 
@@ -27,6 +28,7 @@ class PenangananGigitanController extends Controller
     public function create(): View
     {
         $tingkatBisas = TingkatBisa::all();
+
         return view('education.penanganan-gigitan.create', compact('tingkatBisas'));
     }
 
@@ -49,7 +51,7 @@ class PenangananGigitanController extends Controller
         event(new DataUpdatedEvent('penanganan_gigitan', 'created', $penanganan));
 
         return redirect()->route('education.penanganan-gigitan.index')
-                         ->with('success', 'Panduan Penanganan Gigitan berhasil disimpan.');
+            ->with('success', 'Panduan Penanganan Gigitan berhasil disimpan.');
     }
 
     /**
@@ -58,6 +60,7 @@ class PenangananGigitanController extends Controller
     public function show(PenangananGigitan $penangananGigitan): View
     {
         $penangananGigitan->load('tingkatBisa');
+
         return view('education.penanganan-gigitan.show', compact('penangananGigitan'));
     }
 
@@ -67,6 +70,7 @@ class PenangananGigitanController extends Controller
     public function edit(PenangananGigitan $penangananGigitan): View
     {
         $tingkatBisas = TingkatBisa::all();
+
         return view('education.penanganan-gigitan.edit', compact('penangananGigitan', 'tingkatBisas'));
     }
 
@@ -89,7 +93,7 @@ class PenangananGigitanController extends Controller
         event(new DataUpdatedEvent('penanganan_gigitan', 'updated', $penangananGigitan));
 
         return redirect()->route('education.penanganan-gigitan.index')
-                         ->with('success', 'Panduan Penanganan Gigitan berhasil diperbarui.');
+            ->with('success', 'Panduan Penanganan Gigitan berhasil diperbarui.');
     }
 
     /**
@@ -104,6 +108,6 @@ class PenangananGigitanController extends Controller
         event(new DataUpdatedEvent('penanganan_gigitan', 'deleted', ['id' => $id]));
 
         return redirect()->route('education.penanganan-gigitan.index')
-                         ->with('success', 'Panduan Penanganan Gigitan berhasil dihapus.');
+            ->with('success', 'Panduan Penanganan Gigitan berhasil dihapus.');
     }
 }

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Taxonomy;
 
+use App\Events\DataUpdatedEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Taxonomy\Taksonomi;
-use App\Events\DataUpdatedEvent;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TaksonomiController extends Controller
@@ -17,6 +17,7 @@ class TaksonomiController extends Controller
     public function index(): View
     {
         $taksonomis = Taksonomi::all();
+
         return view('taxonomy.taksonomi.index', compact('taksonomis'));
     }
 
@@ -46,11 +47,10 @@ class TaksonomiController extends Controller
 
         $taksonomi = Taksonomi::create($validatedData);
 
-        // Menyiarkan event real-time
         event(new DataUpdatedEvent('taksonomi', 'created', $taksonomi));
 
         return redirect()->route('taxonomy.taksonomi.index')
-                         ->with('success', 'Data Taksonomi berhasil ditambahkan.');
+            ->with('success', 'Data Taksonomi berhasil ditambahkan.');
     }
 
     /**
@@ -58,6 +58,8 @@ class TaksonomiController extends Controller
      */
     public function show(Taksonomi $taksonomi): View
     {
+        $taksonomi->load('ular');
+
         return view('taxonomy.taksonomi.show', compact('taksonomi'));
     }
 
@@ -87,11 +89,10 @@ class TaksonomiController extends Controller
 
         $taksonomi->update($validatedData);
 
-        // Menyiarkan event real-time
         event(new DataUpdatedEvent('taksonomi', 'updated', $taksonomi));
 
         return redirect()->route('taxonomy.taksonomi.index')
-                         ->with('success', 'Data Taksonomi berhasil diperbarui.');
+            ->with('success', 'Data Taksonomi berhasil diperbarui.');
     }
 
     /**
@@ -99,13 +100,17 @@ class TaksonomiController extends Controller
      */
     public function destroy(Taksonomi $taksonomi): RedirectResponse
     {
+        if ($taksonomi->ular()->count() > 0) {
+            return redirect()->route('taxonomy.taksonomi.index')
+                ->with('error', 'Taksonomi tidak dapat dihapus karena masih memiliki data ular terkait.');
+        }
+
         $id = $taksonomi->id;
         $taksonomi->delete();
 
-        // Menyiarkan event real-time
         event(new DataUpdatedEvent('taksonomi', 'deleted', ['id' => $id]));
 
         return redirect()->route('taxonomy.taksonomi.index')
-                         ->with('success', 'Data Taksonomi berhasil dihapus.');
+            ->with('success', 'Data Taksonomi berhasil dihapus.');
     }
 }

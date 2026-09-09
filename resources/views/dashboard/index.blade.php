@@ -4,29 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Snake Encyclopedia</title>
-
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <!-- Vite Assets -->
     @vite(['resources/css/dashboard.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex font-['Plus_Jakarta_Sans']">
-
     <!-- Include Sidebar -->
     @include('layouts.sidebar')
-
     <!-- Main Container -->
     <main class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto">
-        
         <!-- Include Header -->
         @include('layouts.header')
-
         <!-- Dashboard Body Content -->
         <div class="p-6 md:p-8 space-y-8 flex-1">
-
             <!-- Welcome Banner -->
             <div class="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/20 relative overflow-hidden">
                 <div class="relative z-10">
@@ -41,10 +34,8 @@
                     </p>
                 </div>
             </div>
-
             <!-- Quick Summary / Navigasi Pintas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                
                 <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/30 transition-all group">
                     <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         🐍
@@ -57,7 +48,6 @@
                         Buka Kelola Data →
                     </a>
                 </div>
-
                 <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-teal-500/30 transition-all group">
                     <div class="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         🏷️
@@ -70,7 +60,6 @@
                         Kelola Famili →
                     </a>
                 </div>
-
                 <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-amber-500/30 transition-all group">
                     <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         🏥
@@ -83,18 +72,12 @@
                         Kelola Edukasi →
                     </a>
                 </div>
-
             </div>
-
         </div>
-
         <!-- Include Footer -->
         @include('layouts.footer')
-
     </main>
-
     <!-- Include Toggle Modal Logout -->
     @include('layouts.modal-logout')
-
 </body>
 </html>

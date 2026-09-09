@@ -1,0 +1,262 @@
+/* ========================================
+   Halaman Manajemen Taksonomi
+   ======================================== */
+
+/* --- Card & Container --- */
+.taksonomi-card {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--color-slate-800);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+}
+
+.taksonomi-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .taksonomi-card-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+/* --- Tabel Taksonomi --- */
+.taksonomi-table-wrapper {
+    overflow-x: auto;
+    border-radius: 1rem;
+    border: 1px solid var(--color-slate-800);
+    background-color: rgba(15, 23, 42, 0.4);
+}
+
+.taksonomi-table {
+    width: 100%;
+    text-align: left;
+    font-size: 0.875rem;
+    color: var(--color-slate-400);
+}
+
+.taksonomi-table thead {
+    background-color: rgba(15, 23, 42, 0.8);
+    color: var(--color-slate-300);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--color-slate-800);
+}
+
+.taksonomi-table th {
+    padding: 0.75rem 1rem;
+}
+
+.taksonomi-table td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.4);
+}
+
+.taksonomi-table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.taksonomi-table tbody tr:hover {
+    background-color: rgba(30, 41, 59, 0.3);
+}
+
+/* --- Badge / Label Taksonomi --- */
+.taksonomi-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--color-emerald-400);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.taksonomi-badge-sub {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-slate-500);
+    margin-top: 0.125rem;
+}
+
+/* --- Detail Taksonomi --- */
+.taksonomi-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .taksonomi-detail-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.taksonomi-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.taksonomi-detail-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-slate-400);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.taksonomi-detail-value {
+    color: var(--color-white);
+    font-weight: 500;
+    margin-top: 0.25rem;
+}
+
+.taksonomi-detail-value-highlight {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--color-emerald-400);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* --- Form Taksonomi --- */
+.taksonomi-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .taksonomi-form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.taksonomi-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-slate-800);
+}
+
+.taksonomi-form-actions .btn-secondary,
+.taksonomi-form-actions .btn-primary {
+    flex: 1;
+}
+
+/* --- Related Ular List --- */
+.taksonomi-ular-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.taksonomi-ular-item {
+    padding: 0.375rem 0.75rem;
+    background-color: rgba(30, 41, 59, 0.6);
+    border: 1px solid var(--color-slate-700);
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--color-slate-300);
+}
+
+/* --- Section Divider --- */
+.taksonomi-divider {
+    border-top: 1px solid var(--color-slate-800);
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+}
+
+/* --- Empty State --- */
+.taksonomi-empty {
+    padding: 2rem;
+    text-align: center;
+    color: var(--color-slate-500);
+    font-size: 0.875rem;
+}
+
+/* --- Flash Message --- */
+.taksonomi-flash-success {
+    padding: 1rem;
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: var(--color-emerald-400);
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.taksonomi-flash-error {
+    padding: 1rem;
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: var(--color-red-400);
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* --- Action Group --- */
+.taksonomi-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* --- Title Section --- */
+.taksonomi-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-white);
+}
+
+.taksonomi-subtitle {
+    font-size: 0.75rem;
+    color: var(--color-slate-400);
+    margin-top: 0.25rem;
+}
+
+/* --- Back Button --- */
+.taksonomi-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-slate-400);
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+.taksonomi-back:hover {
+    color: var(--color-white);
+}
+
+/* --- Required Field Indicator --- */
+.taksonomi-required {
+    color: var(--color-red-400);
+    margin-left: 0.125rem;
+}
+
+/* --- Form Label --- */
+.taksonomi-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-slate-300);
+    margin-bottom: 0.25rem;
+}

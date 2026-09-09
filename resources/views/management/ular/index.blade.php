@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @content
 <div class="flex justify-between items-center mb-6">
     <div>
@@ -10,7 +9,6 @@
         + Tambah Ular Baru
     </a>
 </div>
-
 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
     <table class="w-full text-left border-collapse">
         <thead>
@@ -49,9 +47,7 @@
         </tbody>
     </table>
 </div>
-
 @endcontent
-
 @push('scripts')
 <script>
     /**
@@ -61,7 +57,6 @@
         // Cek apakah update ditujukan untuk modul 'ular'
         if (event.module === 'ular') {
             const tableBody = document.getElementById('ular-table-body');
-
             if (event.action === 'created') {
                 // Tambahkan baris baru ke tabel secara dinamis tanpa refresh halaman
                 const newRow = `

@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Taksonomi extends Model
 {
-    protected $table   = 'taksonomis';
+    protected $table = 'taksonomis';
+
     public $timestamps = false;
 
     protected $fillable = [

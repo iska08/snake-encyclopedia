@@ -3,14 +3,14 @@
 namespace App\Models\Taxonomy;
 
 use App\Models\Management\Ular;
-use App\Models\Taxonomy\PenangananGigitan;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class TingkatBisa extends Model
 {
-    protected $table   = 'tingkat_bisas';
+    protected $table = 'tingkat_bisas';
+
     public $timestamps = false;
 
     protected $fillable = [

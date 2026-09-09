@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@utility header-container {
+.header-container {
     height: 4rem;
     border-bottom: 1px solid var(--color-slate-800);
     background-color: rgba(15, 23, 42, 0.5);

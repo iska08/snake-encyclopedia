@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PenangananGigitan extends Model
 {
-    protected $table   = 'penanganan_gigitans';
+    protected $table = 'penanganan_gigitans';
+
     public $timestamps = false;
 
     protected $fillable = [

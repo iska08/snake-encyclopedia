@@ -9,7 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class AlatRescue extends Model
 {
-    protected $table   = 'alat_rescues';
+    protected $table = 'alat_rescues';
+
     public $timestamps = false;
 
     protected $fillable = [

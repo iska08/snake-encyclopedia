@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Rescue;
 
+use App\Events\DataUpdatedEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Rescue\AlatRescue;
-use App\Events\DataUpdatedEvent;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class AlatRescueController extends Controller
@@ -17,6 +17,7 @@ class AlatRescueController extends Controller
     public function index(): View
     {
         $alatRescues = AlatRescue::all();
+
         return view('rescue.alat-rescue.index', compact('alatRescues'));
     }
 
@@ -47,7 +48,7 @@ class AlatRescueController extends Controller
         event(new DataUpdatedEvent('alat_rescue', 'created', $alat));
 
         return redirect()->route('rescue.alat-rescue.index')
-                         ->with('success', 'Alat Rescue berhasil ditambahkan.');
+            ->with('success', 'Alat Rescue berhasil ditambahkan.');
     }
 
     /**
@@ -85,7 +86,7 @@ class AlatRescueController extends Controller
         event(new DataUpdatedEvent('alat_rescue', 'updated', $alatRescue));
 
         return redirect()->route('rescue.alat-rescue.index')
-                         ->with('success', 'Alat Rescue berhasil diperbarui.');
+            ->with('success', 'Alat Rescue berhasil diperbarui.');
     }
 
     /**
@@ -100,6 +101,6 @@ class AlatRescueController extends Controller
         event(new DataUpdatedEvent('alat_rescue', 'deleted', ['id' => $id]));
 
         return redirect()->route('rescue.alat-rescue.index')
-                         ->with('success', 'Alat Rescue berhasil dihapus.');
+            ->with('success', 'Alat Rescue berhasil dihapus.');
     }
 }

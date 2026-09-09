@@ -8,6 +8,8 @@ export default defineConfig({
         laravel({
             input: glob.sync([
                 'resources/css/*.css',
+                'resources/css/components/*.css',
+                'resources/css/pages/*.css',
                 'resources/js/*.js',
             ]),
             refresh: true,

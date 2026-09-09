@@ -2,17 +2,17 @@
 
 namespace App\Models\Management;
 
-use Illuminate\Database\Eloquent\Model;
-use App\Models\Taxonomy\Taksonomi;
-use App\Models\Taxonomy\TingkatBisa;
-use App\Models\Taxonomy\CaraBerkembangBiak;
 use App\Models\Rescue\AlatRescue;
 use App\Models\Rescue\UlarAlatRescue;
+use App\Models\Taxonomy\CaraBerkembangBiak;
+use App\Models\Taxonomy\Taksonomi;
+use App\Models\Taxonomy\TingkatBisa;
+use Illuminate\Database\Eloquent\Model;
 
 class Ular extends Model
 {
     protected $table = 'ulars';
-    
+
     protected $fillable = [
         'taksonomi_id',
         'tingkat_bisa_id',
@@ -22,7 +22,7 @@ class Ular extends Model
         'nama_ilmiah',
         'nama_inggris',
         'status_konservasi',
-        'deskripsi_umum'
+        'deskripsi_umum',
     ];
 
     public function taksonomi()

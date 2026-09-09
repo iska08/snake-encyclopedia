@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
             Management\CiriFisikSeeder::class,
             Management\HabitatSeeder::class,
             Management\GaleriSeeder::class,
-            
+
             // Modul Pivot
             Rescue\UlarAlatRescueSeeder::class,
         ]);

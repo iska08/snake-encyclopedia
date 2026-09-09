@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Taxonomy;
 
+use App\Events\DataUpdatedEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Taxonomy\TingkatBisa;
-use App\Events\DataUpdatedEvent;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TingkatBisaController extends Controller
@@ -17,6 +17,7 @@ class TingkatBisaController extends Controller
     public function index(): View
     {
         $tingkatBisas = TingkatBisa::all();
+
         return view('taxonomy.tingkat-bisa.index', compact('tingkatBisas'));
     }
 
@@ -45,7 +46,7 @@ class TingkatBisaController extends Controller
         event(new DataUpdatedEvent('tingkat_bisa', 'created', $tingkatBisa));
 
         return redirect()->route('taxonomy.tingkat-bisa.index')
-                         ->with('success', 'Tingkat Bisa berhasil ditambahkan.');
+            ->with('success', 'Tingkat Bisa berhasil ditambahkan.');
     }
 
     /**
@@ -81,7 +82,7 @@ class TingkatBisaController extends Controller
         event(new DataUpdatedEvent('tingkat_bisa', 'updated', $tingkatBisa));
 
         return redirect()->route('taxonomy.tingkat-bisa.index')
-                         ->with('success', 'Tingkat Bisa berhasil diperbarui.');
+            ->with('success', 'Tingkat Bisa berhasil diperbarui.');
     }
 
     /**
@@ -95,6 +96,6 @@ class TingkatBisaController extends Controller
         event(new DataUpdatedEvent('tingkat_bisa', 'deleted', ['id' => $id]));
 
         return redirect()->route('taxonomy.tingkat-bisa.index')
-                         ->with('success', 'Tingkat Bisa berhasil dihapus.');
+            ->with('success', 'Tingkat Bisa berhasil dihapus.');
     }
 }

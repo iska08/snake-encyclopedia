@@ -2,13 +2,13 @@
 
 namespace App\Models\Management;
 
-use App\Models\Management\Ular;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CiriFisik extends Model
 {
-    protected $table   = 'ciri_fisiks';
+    protected $table = 'ciri_fisiks';
+
     public $timestamps = false;
 
     protected $fillable = [

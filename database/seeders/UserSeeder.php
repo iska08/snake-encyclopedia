@@ -10,22 +10,22 @@ class UserSeeder extends Seeder
 {
     private array $users = [
         [
-            'name'     => 'Administrator Snake',
+            'name' => 'Administrator Snake',
             'username' => 'admin-snake',
-            'email'    => 'adminsnake@gmail.com',
-            'role'     => 'admin',
+            'email' => 'adminsnake@gmail.com',
+            'role' => 'admin',
         ],
         [
-            'name'     => 'Editor Snake',
+            'name' => 'Editor Snake',
             'username' => 'editor-snake',
-            'email'    => 'editorsnake@gmail.com',
-            'role'     => 'editor',
+            'email' => 'editorsnake@gmail.com',
+            'role' => 'editor',
         ],
         [
-            'name'     => 'Contributor Snake',
+            'name' => 'Contributor Snake',
             'username' => 'contributor-snake',
-            'email'    => 'contributorsnake@gmail.com',
-            'role'     => 'contributor',
+            'email' => 'contributorsnake@gmail.com',
+            'role' => 'contributor',
         ],
     ];
 
@@ -37,10 +37,10 @@ class UserSeeder extends Seeder
             User::updateOrCreate(
                 ['email' => $user['email']],
                 [
-                    'name'     => $user['name'],
+                    'name' => $user['name'],
                     'username' => $user['username'],
                     'password' => $defaultPassword,
-                    'role'     => $user['role'],
+                    'role' => $user['role'],
                 ]
             );
         });

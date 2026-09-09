@@ -2,13 +2,13 @@
 
 namespace App\Models\Management;
 
-use App\Models\Management\Ular;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Habitat extends Model
 {
-    protected $table   = 'habitats';
+    protected $table = 'habitats';
+
     public $timestamps = false;
 
     protected $fillable = [

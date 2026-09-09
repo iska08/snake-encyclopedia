@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\Management;
 
+use App\Events\DataUpdatedEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Management\Ular;
+use App\Models\Taxonomy\CaraBerkembangBiak;
 use App\Models\Taxonomy\Taksonomi;
 use App\Models\Taxonomy\TingkatBisa;
-use App\Models\Taxonomy\CaraBerkembangBiak;
-use App\Events\DataUpdatedEvent;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class UlarController extends Controller
@@ -65,7 +65,7 @@ class UlarController extends Controller
         event(new DataUpdatedEvent('ular', 'created', $ular));
 
         return redirect()->route('management.ular.index')
-                         ->with('success', 'Data Ular berhasil ditambahkan.');
+            ->with('success', 'Data Ular berhasil ditambahkan.');
     }
 
     /**
@@ -114,7 +114,7 @@ class UlarController extends Controller
         event(new DataUpdatedEvent('ular', 'updated', $ular));
 
         return redirect()->route('management.ular.index')
-                         ->with('success', 'Data Ular berhasil diperbarui.');
+            ->with('success', 'Data Ular berhasil diperbarui.');
     }
 
     /**
@@ -129,6 +129,6 @@ class UlarController extends Controller
         event(new DataUpdatedEvent('ular', 'deleted', ['id' => $id]));
 
         return redirect()->route('management.ular.index')
-                         ->with('success', 'Data Ular berhasil dihapus.');
+            ->with('success', 'Data Ular berhasil dihapus.');
     }
 }
