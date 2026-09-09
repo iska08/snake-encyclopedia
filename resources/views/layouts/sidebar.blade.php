@@ -53,9 +53,7 @@
     </div>
     <!-- Modal Trigger Logout -->
     <div class="p-4 border-t border-slate-800">
-        <button type="button" 
-                onclick="document.getElementById('logout-modal').classList.remove('hidden')" 
-                class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer">
+        <button type="button" onclick="openLogoutModal()" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-400 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer">
             <span>🚪</span>
             <span>Keluar (Logout)</span>
         </button>

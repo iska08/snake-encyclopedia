@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Taxonomy;
 use App\Events\DataUpdatedEvent;
 use App\Http\Controllers\Controller;
 use App\Models\Taxonomy\Taksonomi;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class TaksonomiController extends Controller
@@ -18,39 +18,58 @@ class TaksonomiController extends Controller
     {
         $taksonomis = Taksonomi::all();
 
-        return view('taxonomy.taksonomi.index', compact('taksonomis'));
+        return view('taxonomy.taksonomi', compact('taksonomis'));
     }
 
     /**
-     * Form tambah data taksonomi baru.
+     * Menyimpan taksonomi ke database (AJAX).
      */
-    public function create(): View
+    public function store(Request $request)
     {
-        return view('taxonomy.taksonomi.create');
-    }
+        try {
+            $validatedData = $request->validate([
+                'kerajaan' => 'required|string|max:100',
+                'filum' => 'required|string|max:100',
+                'kelas' => 'required|string|max:100',
+                'ordo' => 'required|string|max:100',
+                'subordo' => 'nullable|string|max:100',
+                'famili' => 'required|string|max:100',
+                'subfamili' => 'nullable|string|max:100',
+                'genus' => 'required|string|max:100',
+            ]);
 
-    /**
-     * Menyimpan taksonomi ke database.
-     */
-    public function store(Request $request): RedirectResponse
-    {
-        $validatedData = $request->validate([
-            'kerajaan' => 'required|string|max:100',
-            'filum' => 'required|string|max:100',
-            'kelas' => 'required|string|max:100',
-            'ordo' => 'required|string|max:100',
-            'subordo' => 'nullable|string|max:100',
-            'famili' => 'required|string|max:100',
-            'subfamili' => 'nullable|string|max:100',
-            'genus' => 'required|string|max:100',
-        ]);
+            $taksonomi = Taksonomi::create($validatedData);
 
-        $taksonomi = Taksonomi::create($validatedData);
+            event(new DataUpdatedEvent('taksonomi', 'created', $taksonomi));
 
-        event(new DataUpdatedEvent('taksonomi', 'created', $taksonomi));
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Data Taksonomi berhasil ditambahkan.',
+                    'data' => $taksonomi,
+                ]);
+            }
 
-        return redirect()->route('taxonomy.taksonomi.index')
-            ->with('success', 'Data Taksonomi berhasil ditambahkan.');
+            return redirect()->route('taxonomy.taksonomi.index')
+                ->with('success', 'Data Taksonomi berhasil ditambahkan.');
+        } catch (ValidationException $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validasi gagal.',
+                    'errors' => $e->errors(),
+                ], 422);
+            }
+            throw $e;
+        } catch (\Exception $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Terjadi kesalahan: '.$e->getMessage(),
+                ], 500);
+            }
+            throw $e;
+        }
     }
 
     /**
@@ -60,57 +79,102 @@ class TaksonomiController extends Controller
     {
         $taksonomi->load('ular');
 
-        return view('taxonomy.taksonomi.show', compact('taksonomi'));
+        return view('taxonomy.taksonomi-show', compact('taksonomi'));
     }
 
     /**
-     * Form edit taksonomi.
+     * Memperbarui data taksonomi di database (AJAX).
      */
-    public function edit(Taksonomi $taksonomi): View
+    public function update(Request $request, Taksonomi $taksonomi)
     {
-        return view('taxonomy.taksonomi.edit', compact('taksonomi'));
-    }
+        try {
+            $validatedData = $request->validate([
+                'kerajaan' => 'required|string|max:100',
+                'filum' => 'required|string|max:100',
+                'kelas' => 'required|string|max:100',
+                'ordo' => 'required|string|max:100',
+                'subordo' => 'nullable|string|max:100',
+                'famili' => 'required|string|max:100',
+                'subfamili' => 'nullable|string|max:100',
+                'genus' => 'required|string|max:100',
+            ]);
 
-    /**
-     * Memperbarui data taksonomi di database.
-     */
-    public function update(Request $request, Taksonomi $taksonomi): RedirectResponse
-    {
-        $validatedData = $request->validate([
-            'kerajaan' => 'required|string|max:100',
-            'filum' => 'required|string|max:100',
-            'kelas' => 'required|string|max:100',
-            'ordo' => 'required|string|max:100',
-            'subordo' => 'nullable|string|max:100',
-            'famili' => 'required|string|max:100',
-            'subfamili' => 'nullable|string|max:100',
-            'genus' => 'required|string|max:100',
-        ]);
+            $taksonomi->update($validatedData);
+            $taksonomi->refresh();
 
-        $taksonomi->update($validatedData);
+            event(new DataUpdatedEvent('taksonomi', 'updated', $taksonomi));
 
-        event(new DataUpdatedEvent('taksonomi', 'updated', $taksonomi));
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Data Taksonomi berhasil diperbarui.',
+                    'data' => $taksonomi,
+                ]);
+            }
 
-        return redirect()->route('taxonomy.taksonomi.index')
-            ->with('success', 'Data Taksonomi berhasil diperbarui.');
-    }
-
-    /**
-     * Menghapus taksonomi dari database.
-     */
-    public function destroy(Taksonomi $taksonomi): RedirectResponse
-    {
-        if ($taksonomi->ular()->count() > 0) {
             return redirect()->route('taxonomy.taksonomi.index')
-                ->with('error', 'Taksonomi tidak dapat dihapus karena masih memiliki data ular terkait.');
+                ->with('success', 'Data Taksonomi berhasil diperbarui.');
+        } catch (ValidationException $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validasi gagal.',
+                    'errors' => $e->errors(),
+                ], 422);
+            }
+            throw $e;
+        } catch (\Exception $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Terjadi kesalahan: '.$e->getMessage(),
+                ], 500);
+            }
+            throw $e;
         }
+    }
 
-        $id = $taksonomi->id;
-        $taksonomi->delete();
+    /**
+     * Menghapus taksonomi dari database (AJAX).
+     */
+    public function destroy(Request $request, Taksonomi $taksonomi)
+    {
+        try {
+            if ($taksonomi->ular()->count() > 0) {
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Taksonomi tidak dapat dihapus karena masih memiliki data ular terkait.',
+                    ], 422);
+                }
 
-        event(new DataUpdatedEvent('taksonomi', 'deleted', ['id' => $id]));
+                return redirect()->route('taxonomy.taksonomi.index')
+                    ->with('error', 'Taksonomi tidak dapat dihapus karena masih memiliki data ular terkait.');
+            }
 
-        return redirect()->route('taxonomy.taksonomi.index')
-            ->with('success', 'Data Taksonomi berhasil dihapus.');
+            $id = $taksonomi->id;
+            $taksonomi->delete();
+
+            event(new DataUpdatedEvent('taksonomi', 'deleted', ['id' => $id]));
+
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Data Taksonomi berhasil dihapus.',
+                    'id' => $id,
+                ]);
+            }
+
+            return redirect()->route('taxonomy.taksonomi.index')
+                ->with('success', 'Data Taksonomi berhasil dihapus.');
+        } catch (\Exception $e) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Terjadi kesalahan: '.$e->getMessage(),
+                ], 500);
+            }
+            throw $e;
+        }
     }
 }

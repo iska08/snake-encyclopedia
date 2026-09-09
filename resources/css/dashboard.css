@@ -4,13 +4,26 @@
 @import "./components/footer.css";
 @import "./components/modal.css";
 
-@utility bg-slate-card {
+.bg-slate-card {
     background-color: rgba(15, 23, 42, 0.6);
     backdrop-filter: blur(12px);
 }
 
+/* Animasi Modal */
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
 /* Utility Global yang digunakan di semua halaman */
-@utility form-input {
+.form-input {
     width: 100%;
     background-color: var(--color-slate-950);
     border: 1px solid var(--color-slate-800);
@@ -27,7 +40,7 @@
     }
 }
 
-@utility btn-primary {
+.btn-primary {
     background-color: var(--color-emerald-600);
     color: var(--color-white);
     font-weight: 600;
@@ -48,7 +61,7 @@
     }
 }
 
-@utility btn-secondary {
+.btn-secondary {
     background-color: var(--color-slate-800);
     color: var(--color-slate-300);
     font-weight: 600;
@@ -71,7 +84,7 @@
     }
 }
 
-@utility btn-danger {
+.btn-danger {
     background-color: rgba(239, 68, 68, 0.1);
     color: var(--color-red-400);
     border: 1px solid rgba(239, 68, 68, 0.2);

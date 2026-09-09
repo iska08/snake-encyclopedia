@@ -22,7 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Route Manajemen User (Dipisah per Function)
+    // Route Manajemen User
     Route::prefix('users')->name('users.')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('index');
         Route::post('/', [UserController::class, 'store'])->name('store');
@@ -30,16 +30,23 @@ Route::middleware('auth')->group(function () {
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
     });
 
-    // Route Manajemen Taksonomi
+    // Route Manajemen Taksonomi (Semua dalam 1 halaman dengan modal)
     Route::prefix('taxonomy')->name('taxonomy.')->group(function () {
         Route::prefix('taksonomi')->name('taksonomi.')->group(function () {
+            // Semua user authenticated bisa melihat
             Route::get('/', [TaksonomiController::class, 'index'])->name('index');
-            Route::get('/create', [TaksonomiController::class, 'create'])->name('create');
-            Route::post('/', [TaksonomiController::class, 'store'])->name('store');
             Route::get('/{taksonomi}', [TaksonomiController::class, 'show'])->name('show');
-            Route::get('/{taksonomi}/edit', [TaksonomiController::class, 'edit'])->name('edit');
-            Route::put('/{taksonomi}', [TaksonomiController::class, 'update'])->name('update');
-            Route::delete('/{taksonomi}', [TaksonomiController::class, 'destroy'])->name('destroy');
+
+            // Hanya Admin & Editor yang bisa create, edit, update
+            Route::middleware('role:admin,editor')->group(function () {
+                Route::post('/', [TaksonomiController::class, 'store'])->name('store');
+                Route::put('/{taksonomi}', [TaksonomiController::class, 'update'])->name('update');
+            });
+
+            // Hanya Admin yang bisa delete
+            Route::middleware('role:admin')->group(function () {
+                Route::delete('/{taksonomi}', [TaksonomiController::class, 'destroy'])->name('destroy');
+            });
         });
     });
 
