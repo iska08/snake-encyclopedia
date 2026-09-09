@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @vite(['resources/css/dashboard.css', 'resources/css/pages/taksonomi.css', 'resources/js/app.js'])
+    @vite(['resources/css/dashboard.css', 'resources/css/taxonomy/taksonomi.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex font-['Plus_Jakarta_Sans']">
     @include('layouts.sidebar')

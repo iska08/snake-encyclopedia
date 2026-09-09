@@ -9,7 +9,7 @@ export default defineConfig({
             input: glob.sync([
                 'resources/css/*.css',
                 'resources/css/components/*.css',
-                'resources/css/pages/*.css',
+                'resources/css/taxonomy/*.css',
                 'resources/js/*.js',
             ]),
             refresh: true,

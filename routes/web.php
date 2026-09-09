@@ -25,12 +25,13 @@ Route::middleware('auth')->group(function () {
     // Route Manajemen User
     Route::prefix('users')->name('users.')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('index');
+        Route::get('/{user}', [UserController::class, 'show'])->name('show');
         Route::post('/', [UserController::class, 'store'])->name('store');
         Route::put('/{user}', [UserController::class, 'update'])->name('update');
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
     });
 
-    // Route Manajemen Taksonomi (Semua dalam 1 halaman dengan modal)
+    // Route Manajemen Taksonomi
     Route::prefix('taxonomy')->name('taxonomy.')->group(function () {
         Route::prefix('taksonomi')->name('taksonomi.')->group(function () {
             // Semua user authenticated bisa melihat
@@ -50,7 +51,7 @@ Route::middleware('auth')->group(function () {
         });
     });
 
-    // Manajemen Ular dengan Pembatasan Role
+    // Manajemen Ular
     Route::prefix('management')->name('management.')->group(function () {
         // Semua user terautentikasi (admin, editor, contributor) bisa lihat & tambah
         Route::get('/ular', [UlarController::class, 'index'])->name('ular.index');
