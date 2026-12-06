@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             Education\PenangananGigitanSeeder::class,
 
             // Modul Management Utama
+            Management\IndonesianSnakesSeeder::class,
         ]);
     }
 }
