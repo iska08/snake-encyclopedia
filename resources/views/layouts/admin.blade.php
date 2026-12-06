@@ -22,6 +22,7 @@
     </main>
 
     @include('layouts.modal-logout')
+    @include('layouts.card-details-modal')
     @stack('scripts')
 </body>
 </html>

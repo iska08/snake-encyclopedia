@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./components/glass.css";
+@import "./components/modal.css";
 
 /* Jika sistem Anda menggunakan Tailwind v3, gunakan sintaks berikut sebagai alternatif:
 @tailwind base;

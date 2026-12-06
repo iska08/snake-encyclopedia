@@ -42,6 +42,7 @@
     <div class="glass-footer">
         @include('layouts.footer')
     </div>
+    @include('layouts.card-details-modal')
     @stack('scripts')
 </body>
 </html>

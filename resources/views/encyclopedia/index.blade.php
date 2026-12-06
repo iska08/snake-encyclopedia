@@ -32,21 +32,22 @@
     @if ($ulars->isNotEmpty())
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($ulars as $ular)
-                <article class="glass-card overflow-hidden">
-                    <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="block">
-                        <div class="relative h-48 bg-emerald-950/40">
+                <article class="glass-card uniform-card" data-card-preview>
+                    <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="relative block h-28 shrink-0 bg-emerald-950/40">
                             @if ($ular->galeris->isNotEmpty())
                                 <img src="{{ asset($ular->galeris->first()->url_gambar) }}" alt="{{ $ular->display_name }}" class="h-full w-full object-cover">
                             @else
                                 <div class="flex h-full items-center justify-center text-6xl" aria-hidden="true">🐍</div>
                             @endif
                             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07110e]/80 via-transparent to-transparent"></div>
-                        </div>
-                        <div class="space-y-3 p-5">
+                    </a>
+                    <div class="uniform-card__body gap-3 p-5">
                             <div>
-                                <h2 class="text-lg font-bold text-white">{{ $ular->display_name }}</h2>
+                                <h2 class="uniform-card__title text-lg font-bold text-white">
+                                    <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}">{{ $ular->display_name }}</a>
+                                </h2>
                                 @if ($ular->display_name !== $ular->nama_ilmiah)
-                                    <p class="text-sm italic text-gray-400">{{ $ular->nama_ilmiah }}</p>
+                                    <p class="truncate text-sm italic text-gray-400">{{ $ular->nama_ilmiah }}</p>
                                 @endif
                             </div>
                             <div class="flex flex-wrap gap-2 text-xs">
@@ -60,11 +61,18 @@
                                 @endif
                             </div>
                             @if ($ular->localizedContent('deskripsi_umum'))
-                                <p class="line-clamp-3 text-sm text-gray-400">{{ $ular->localizedContent('deskripsi_umum') }}</p>
+                                <p class="uniform-card__text text-sm text-gray-400">{{ $ular->localizedContent('deskripsi_umum') }}</p>
                             @endif
-                            <span class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-300">{{ __('ui.snake.view_details') }} <span aria-hidden="true">→</span></span>
-                        </div>
-                    </a>
+                            <div class="uniform-card__actions flex items-center justify-between gap-3">
+                                <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="text-xs font-semibold text-emerald-300 hover:underline">{{ __('ui.snake.detail') }} →</a>
+                                <button type="button" class="text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ $ular->display_name }}" aria-haspopup="dialog">
+                                    {{ __('ui.snake.view_details') }}
+                                </button>
+                            </div>
+                    </div>
+                    <template data-card-details-template>
+                        @include('management.ular.partials.card-details', ['ular' => $ular])
+                    </template>
                 </article>
             @endforeach
         </div>

@@ -2,12 +2,12 @@
 @section('page_title', __('ui.snake.detail_title'))
 
 @section('content')
-<div class="mx-auto max-w-5xl space-y-6">
+<div class="snake-detail mx-auto max-w-5xl space-y-6">
     <a href="{{ route('management.ular.index') }}" class="inline-flex items-center gap-2 text-sm text-emerald-700 hover:underline">
         ← {{ __('ui.snake.back_to_list') }}
     </a>
 
-    <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <section class="glass-panel p-6">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.detail_title') }}</p>
@@ -15,7 +15,7 @@
                 <h1 class="mt-1 text-3xl font-bold text-gray-900">{{ $ular->nama_ilmiah }}</h1>
             </div>
             @if (auth()->user()->hasRole(['admin', 'editor']))
-                <a href="{{ route('management.ular.edit', $ular) }}" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+                <a href="{{ route('management.ular.edit', $ular) }}" class="btn-primary">
                     {{ __('ui.snake.edit') }}
                 </a>
             @endif
@@ -50,7 +50,7 @@
     </section>
 
     @if ($ular->ciriFisik)
-        <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <section class="glass-panel p-6">
             <h2 class="text-lg font-bold text-gray-900">{{ __('ui.snake.physical_traits') }}</h2>
             <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
@@ -88,7 +88,7 @@
     @endif
 
     @if ($ular->habitat)
-        <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <section class="glass-panel p-6">
             <h2 class="text-lg font-bold text-gray-900">{{ __('ui.snake.habitat') }}</h2>
             <dl class="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
@@ -115,7 +115,7 @@
         </section>
     @endif
 
-    <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <section class="glass-panel p-6">
         <h2 class="text-lg font-bold text-gray-900">{{ __('ui.snake.gallery') }}</h2>
         @if ($ular->galeris->isNotEmpty())
             <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

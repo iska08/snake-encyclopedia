@@ -38,42 +38,72 @@
             </div>
             <!-- Quick Summary / Navigasi Pintas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="glass-card group p-6">
+                <article class="glass-card uniform-card group p-6" data-card-preview>
+                    <div class="uniform-card__body">
                     <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         🐍
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-1">{{ __('ui.dashboard.snakes') }}</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                    <h3 class="uniform-card__title text-lg font-bold text-white mb-1">{{ __('ui.dashboard.snakes') }}</h3>
+                    <p class="uniform-card__text text-xs text-slate-400 leading-relaxed mb-4">
                         {{ __('ui.dashboard.snakes_description') }}
                     </p>
-                    <a href="{{ route('management.ular.index') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:underline">
-                        {{ __('ui.dashboard.open_snakes') }} →
-                    </a>
-                </div>
-                <div class="glass-card group p-6">
+                    <div class="uniform-card__actions flex flex-wrap items-center justify-between gap-3">
+                        <a href="{{ route('management.ular.index') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:underline">
+                            {{ __('ui.dashboard.open_snakes') }} →
+                        </a>
+                        <button type="button" class="text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ __('ui.dashboard.snakes') }}" aria-haspopup="dialog">
+                            {{ __('ui.snake.view_details') }}
+                        </button>
+                    </div>
+                    </div>
+                    <template data-card-details-template>
+                        <p class="text-sm leading-7 text-slate-200">{{ __('ui.dashboard.snakes_description') }}</p>
+                    </template>
+                </article>
+                <article class="glass-card uniform-card group p-6" data-card-preview>
+                    <div class="uniform-card__body">
                     <div class="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         🏷️
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-1">{{ __('ui.dashboard.taxonomy') }}</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                    <h3 class="uniform-card__title text-lg font-bold text-white mb-1">{{ __('ui.dashboard.taxonomy') }}</h3>
+                    <p class="uniform-card__text text-xs text-slate-400 leading-relaxed mb-4">
                         {{ __('ui.dashboard.taxonomy_description') }}
                     </p>
-                    <a href="{{ route('taxonomy.taksonomi.index') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-teal-400 hover:underline">
-                        {{ __('ui.dashboard.open_taxonomy') }} →
-                    </a>
-                </div>
-                <div class="glass-card group p-6">
+                    <div class="uniform-card__actions flex flex-wrap items-center justify-between gap-3">
+                        <a href="{{ route('taxonomy.taksonomi.index') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-teal-400 hover:underline">
+                            {{ __('ui.dashboard.open_taxonomy') }} →
+                        </a>
+                        <button type="button" class="text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ __('ui.dashboard.taxonomy') }}" aria-haspopup="dialog">
+                            {{ __('ui.snake.view_details') }}
+                        </button>
+                    </div>
+                    </div>
+                    <template data-card-details-template>
+                        <p class="text-sm leading-7 text-slate-200">{{ __('ui.dashboard.taxonomy_description') }}</p>
+                    </template>
+                </article>
+                <article class="glass-card uniform-card group p-6" data-card-preview>
+                    <div class="uniform-card__body">
                     <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         🏥
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-1">{{ __('ui.dashboard.first_aid') }}</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                    <h3 class="uniform-card__title text-lg font-bold text-white mb-1">{{ __('ui.dashboard.first_aid') }}</h3>
+                    <p class="uniform-card__text text-xs text-slate-400 leading-relaxed mb-4">
                         {{ __('ui.dashboard.first_aid_description') }}
                     </p>
-                    <a href="#" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 hover:underline">
-                        {{ __('ui.dashboard.open_education') }} →
-                    </a>
-                </div>
+                    <div class="uniform-card__actions flex flex-wrap items-center justify-between gap-3">
+                        <a href="{{ route('education.penanganan-gigitan.index') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 hover:underline">
+                            {{ __('ui.dashboard.open_education') }} →
+                        </a>
+                        <button type="button" class="text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ __('ui.dashboard.first_aid') }}" aria-haspopup="dialog">
+                            {{ __('ui.snake.view_details') }}
+                        </button>
+                    </div>
+                    </div>
+                    <template data-card-details-template>
+                        <p class="text-sm leading-7 text-slate-200">{{ __('ui.dashboard.first_aid_description') }}</p>
+                    </template>
+                </article>
             </div>
         </div>
         <!-- Include Footer -->
@@ -81,6 +111,7 @@
     </main>
     <!-- Include Toggle Modal Logout -->
     @include('layouts.modal-logout')
+    @include('layouts.card-details-modal')
     </div>
 </body>
 </html>

@@ -26,7 +26,8 @@
         @if ($venomCategories->isNotEmpty())
             <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 @foreach ($venomCategories as $category)
-                    <article class="glass-card space-y-3 p-5">
+                    <article class="glass-card uniform-card p-5" data-card-preview>
+                        <div class="uniform-card__body gap-3">
                         <div class="flex items-start justify-between gap-3">
                             <h4 class="font-semibold text-white">
                                 {{ __('ui.venom.'.strtolower(str_replace(' ', '_', $category->kategori))) }}
@@ -37,7 +38,7 @@
                         </div>
                         @unless (app()->isLocale('en'))
                             @if ($category->deskripsi_efek)
-                                <p class="text-sm leading-6 text-slate-300">
+                                <p class="uniform-card__text text-sm leading-6 text-slate-300">
                                     <span class="font-medium text-slate-200">{{ __('ui.categories_families.effect') }}:</span>
                                     {{ $category->deskripsi_efek }}
                                 </p>
@@ -46,6 +47,32 @@
                         <p class="text-xs text-slate-400">
                             {{ __('ui.categories_families.species_count', ['count' => $category->ular_count]) }}
                         </p>
+                        <button type="button" class="uniform-card__actions text-left text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ __('ui.venom.'.strtolower(str_replace(' ', '_', $category->kategori))) }}" aria-haspopup="dialog">
+                            {{ __('ui.snake.view_details') }}
+                        </button>
+                        </div>
+                        <template data-card-details-template>
+                            <dl class="card-details-grid">
+                                <div>
+                                    <dt>{{ __('ui.categories_families.venom_categories') }}</dt>
+                                    <dd>{{ __('ui.venom.'.strtolower(str_replace(' ', '_', $category->kategori))) }}</dd>
+                                </div>
+                                <div>
+                                    <dt>{{ __('ui.snake.venom_type') }}</dt>
+                                    <dd>{{ __('ui.venom_type_values.'.$category->tipe_racun) }}</dd>
+                                </div>
+                                <div>
+                                    <dt>{{ __('ui.categories_families.species_count', ['count' => $category->ular_count]) }}</dt>
+                                    <dd>{{ $category->ular_count }}</dd>
+                                </div>
+                                @if (!app()->isLocale('en') && $category->deskripsi_efek)
+                                    <div class="card-details-grid__wide">
+                                        <dt>{{ __('ui.categories_families.effect') }}</dt>
+                                        <dd class="whitespace-pre-line">{{ $category->deskripsi_efek }}</dd>
+                                    </div>
+                                @endif
+                            </dl>
+                        </template>
                     </article>
                 @endforeach
             </div>
@@ -59,7 +86,8 @@
         @if ($families->isNotEmpty())
             <div class="grid gap-4 lg:grid-cols-2">
                 @foreach ($families as $familyName => $genera)
-                    <article class="glass-card space-y-4 p-5">
+                    <article class="glass-card uniform-card p-5" data-card-preview>
+                        <div class="uniform-card__body gap-4">
                         <div class="flex flex-wrap items-baseline justify-between gap-2">
                             <h4 class="text-lg font-semibold italic text-emerald-100">{{ $familyName }}</h4>
                             <span class="text-xs text-slate-400">
@@ -68,16 +96,49 @@
                                 {{ __('ui.categories_families.species_count', ['count' => $genera->sum('ular_count')]) }}
                             </span>
                         </div>
-                        <ul class="flex flex-wrap gap-2">
-                            @foreach ($genera as $taxon)
+                        <ul class="flex flex-wrap gap-2 overflow-hidden">
+                            @foreach ($genera->take(5) as $taxon)
                                 <li class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200">
-                                    <span class="italic">{{ $taxon->genus }}</span>
+                                    <span class="block max-w-36 truncate italic">{{ $taxon->genus }}</span>
                                     <span class="ml-1 text-xs text-slate-400">
                                         ({{ __('ui.categories_families.species_count', ['count' => $taxon->ular_count]) }})
                                     </span>
                                 </li>
                             @endforeach
+                            @if ($genera->count() > 5)
+                                <li class="self-center text-xs text-slate-400">… +{{ $genera->count() - 5 }}</li>
+                            @endif
                         </ul>
+                        <button type="button" class="uniform-card__actions text-left text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ $familyName }}" aria-haspopup="dialog">
+                            {{ __('ui.snake.view_details') }}
+                        </button>
+                        </div>
+                        <template data-card-details-template>
+                            <dl class="card-details-grid">
+                                <div>
+                                    <dt>{{ __('ui.categories_families.families') }}</dt>
+                                    <dd>{{ $familyName }}</dd>
+                                </div>
+                                <div>
+                                    <dt>{{ __('ui.categories_families.genera_count', ['count' => $genera->count()]) }}</dt>
+                                    <dd>{{ $genera->count() }}</dd>
+                                </div>
+                                <div>
+                                    <dt>{{ __('ui.categories_families.species_count', ['count' => $genera->sum('ular_count')]) }}</dt>
+                                    <dd>{{ $genera->sum('ular_count') }}</dd>
+                                </div>
+                            </dl>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                @foreach ($genera as $taxon)
+                                    <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-200">
+                                        <span class="italic">{{ $taxon->genus }}</span>
+                                        <span class="ml-1 text-xs text-slate-400">
+                                            ({{ __('ui.categories_families.species_count', ['count' => $taxon->ular_count]) }})
+                                        </span>
+                                    </span>
+                                @endforeach
+                            </div>
+                        </template>
                     </article>
                 @endforeach
             </div>

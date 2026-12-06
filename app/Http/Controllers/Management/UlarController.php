@@ -9,7 +9,9 @@ use App\Models\Management\Ular;
 use App\Models\Taxonomy\CaraBerkembangBiak;
 use App\Models\Taxonomy\Taksonomi;
 use App\Models\Taxonomy\TingkatBisa;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -24,8 +26,79 @@ class UlarController extends Controller
     {
         // Mengambil data ular beserta relasi taksonomi, tingkat bisa, dan berkembang biak
         $ulars = Ular::with(['taksonomi', 'tingkatBisa', 'caraBerkembangBiak'])->get();
+        $taksonomis = Taksonomi::all();
+        $tingkatBisas = TingkatBisa::all();
+        $reproduksis = CaraBerkembangBiak::all();
+        $formUlar = null;
 
-        return view('management.ular.index', compact('ulars'));
+        if (old('edit_slug') && session()->has('errors')) {
+            $formUlar = Ular::with(['ciriFisik', 'habitat', 'galeris'])
+                ->where('slug', old('edit_slug'))
+                ->first();
+        }
+
+        return view('management.ular.index', compact('ulars', 'formUlar', 'taksonomis', 'tingkatBisas', 'reproduksis'));
+    }
+
+    /**
+     * Return only the editable fields needed to populate the management modal.
+     */
+    public function formData(Ular $ular): JsonResponse
+    {
+        $ular->load(['ciriFisik', 'habitat', 'galeris']);
+
+        return response()->json([
+            'ular' => [
+                ...Arr::only($ular->getAttributes(), [
+                    'slug',
+                    'taksonomi_id',
+                    'tingkat_bisa_id',
+                    'reproduksi_id',
+                    'nama_lokal',
+                    'nama_ilmiah',
+                    'nama_inggris',
+                    'status_konservasi',
+                    'deskripsi_umum',
+                    'deskripsi_umum_en',
+                ]),
+                'ciri_fisik' => $ular->ciriFisik
+                    ? Arr::only($ular->ciriFisik->getAttributes(), [
+                        'panjang_rata_rata_cm',
+                        'panjang_maksimum_cm',
+                        'warna_dominan',
+                        'warna_dominan_en',
+                        'pola_tubuh',
+                        'pola_tubuh_en',
+                        'bentuk_kepala',
+                        'bentuk_kepala_en',
+                        'bentuk_pupil',
+                        'ciri_khas_lain',
+                        'ciri_khas_lain_en',
+                    ])
+                    : [],
+                'habitat' => $ular->habitat
+                    ? Arr::only($ular->habitat->getAttributes(), [
+                        'tipe_habitat',
+                        'tipe_habitat_en',
+                        'wilayah_penyebaran',
+                        'wilayah_penyebaran_en',
+                        'ketinggian_mdpl',
+                        'ketinggian_mdpl_en',
+                        'aktivitas',
+                        'makanan_utama',
+                        'makanan_utama_en',
+                    ])
+                    : [],
+                'galeris' => $ular->galeris
+                    ->map(fn (Model $image): array => Arr::only($image->getAttributes(), [
+                        'id',
+                        'url_gambar',
+                        'caption',
+                        'caption_en',
+                    ]))
+                    ->all(),
+            ],
+        ]);
     }
 
     /**

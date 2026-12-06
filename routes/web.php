@@ -74,6 +74,7 @@ Route::middleware('auth')->group(function () {
 
         // Hanya Admin & Editor yang bisa Edit dan Hapus
         Route::middleware('role:admin,editor')->group(function () {
+            Route::get('/ular/{ular}/form-data', [UlarController::class, 'formData'])->name('ular.form-data');
             Route::get('/ular/{ular}/edit', [UlarController::class, 'edit'])->name('ular.edit');
             Route::put('/ular/{ular}', [UlarController::class, 'update'])->name('ular.update');
         });

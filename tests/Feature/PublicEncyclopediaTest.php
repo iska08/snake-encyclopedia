@@ -58,6 +58,9 @@ class PublicEncyclopediaTest extends TestCase
             ->assertOk()
             ->assertSeeText('Ensiklopedia Ular')
             ->assertSeeText('Kobra Jawa')
+            ->assertSee('data-card-details-trigger', false)
+            ->assertSee('data-card-details-template', false)
+            ->assertSeeText('Jawa dan Nusa Tenggara')
             ->assertSee(route('encyclopedia.show', ['ular' => $snake->slug]));
 
         $this->get(route('encyclopedia.show', ['ular' => $snake->slug]))

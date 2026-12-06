@@ -144,7 +144,7 @@
     </div>
 </section>
 
-@if ($ular?->galeris?->isNotEmpty())
+@if (($includeGallery ?? true) && $ular?->galeris?->isNotEmpty())
     <section class="space-y-4 border-t pt-6">
         <div>
             <h2 class="text-lg font-semibold text-gray-900">{{ __('ui.snake.gallery') }}</h2>

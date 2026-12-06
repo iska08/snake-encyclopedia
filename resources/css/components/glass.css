@@ -129,6 +129,39 @@ body.glass-body {
     transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
 }
 
+.uniform-card {
+    display: flex;
+    height: 20rem;
+    min-height: 20rem;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.uniform-card__body {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.uniform-card__title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+}
+
+.uniform-card__text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.uniform-card__actions {
+    margin-top: auto;
+}
+
 .glass-card:hover,
 .snake-card:hover,
 .glass-card:focus-within,
@@ -255,6 +288,61 @@ body.glass-body {
 .glass-body :focus-visible {
     outline: 2px solid rgba(110, 231, 183, 0.85);
     outline-offset: 3px;
+}
+
+.snake-form label {
+    color: #cbd5e1;
+}
+
+.snake-form section {
+    border-color: rgba(209, 250, 229, 0.12);
+}
+
+.snake-form .bg-emerald-50 {
+    border-color: rgba(110, 231, 183, 0.2);
+    background: rgba(16, 185, 129, 0.08);
+    color: #d1fae5;
+}
+
+.modal-overlay .snake-form-modal-card {
+    width: min(100%, 64rem);
+    max-width: 64rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+}
+
+.snake-form-modal-card .snake-form-actions {
+    position: sticky;
+    bottom: -1.5rem;
+    z-index: 1;
+    margin: 0 -1.5rem -1.5rem;
+    border-top: 1px solid rgba(209, 250, 229, 0.12);
+    padding: 1rem 1.5rem 1.5rem;
+    background: rgba(8, 22, 18, 0.96);
+    backdrop-filter: blur(16px);
+}
+
+.snake-form-modal-card .snake-form-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.snake-detail .text-gray-900 {
+    color: #f8fafc;
+}
+
+.snake-detail .text-gray-800,
+.snake-detail .text-gray-700 {
+    color: #cbd5e1;
+}
+
+.snake-detail .text-gray-600,
+.snake-detail .text-gray-500 {
+    color: #94a3b8;
+}
+
+.snake-detail .border-gray-100 {
+    border-color: rgba(209, 250, 229, 0.12);
 }
 
 @keyframes leaf-sway {

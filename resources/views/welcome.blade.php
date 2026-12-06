@@ -18,23 +18,47 @@
 </section>
 <!-- 2. Ringkasan Beberapa Tabel (Summary Cards) -->
 <section id="habitats" class="grid scroll-mt-28 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    <div class="snake-card p-6">
-        <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.total_species') }}</div>
-        <div class="text-3xl font-extrabold text-white">{{ $totalSpecies ?? 128 }}</div>
-        <div class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
-            <span>↑</span> {{ __('ui.home.verified') }}
+    <article class="snake-card uniform-card p-6" data-card-preview>
+        <div class="uniform-card__body">
+            <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.total_species') }}</div>
+            <div class="text-3xl font-extrabold text-white">{{ $totalSpecies ?? 128 }}</div>
+            <div class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
+                <span>↑</span> {{ __('ui.home.verified') }}
+            </div>
+            <button type="button" class="uniform-card__actions text-left text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ __('ui.home.total_species') }}" aria-haspopup="dialog">
+                {{ __('ui.snake.view_details') }}
+            </button>
         </div>
-    </div>
-    <div class="snake-card p-6">
-        <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.venomous') }}</div>
-        <div class="text-3xl font-extrabold text-rose-500">{{ $venomousCount ?? 42 }}</div>
-        <div class="text-xs text-rose-400/80 mt-2">{{ __('ui.home.special_care') }}</div>
-    </div>
-    <div class="snake-card p-6">
-        <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.habitats') }}</div>
-        <div class="text-3xl font-extrabold text-amber-500">{{ $habitatCount ?? 18 }}</div>
-        <div class="text-xs text-amber-400/80 mt-2">{{ __('ui.home.registered_regions') }}</div>
-    </div>
+        <template data-card-details-template>
+            <p class="text-sm leading-7 text-slate-200">{{ __('ui.home.verified') }}</p>
+        </template>
+    </article>
+    <article class="snake-card uniform-card p-6" data-card-preview>
+        <div class="uniform-card__body">
+            <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.venomous') }}</div>
+            <div class="text-3xl font-extrabold text-rose-500">{{ $venomousCount ?? 42 }}</div>
+            <div class="text-xs text-rose-400/80 mt-2">{{ __('ui.home.special_care') }}</div>
+            <button type="button" class="uniform-card__actions text-left text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ __('ui.home.venomous') }}" aria-haspopup="dialog">
+                {{ __('ui.snake.view_details') }}
+            </button>
+        </div>
+        <template data-card-details-template>
+            <p class="text-sm leading-7 text-slate-200">{{ __('ui.home.special_care') }}</p>
+        </template>
+    </article>
+    <article class="snake-card uniform-card p-6" data-card-preview>
+        <div class="uniform-card__body">
+            <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.habitats') }}</div>
+            <div class="text-3xl font-extrabold text-amber-500">{{ $habitatCount ?? 18 }}</div>
+            <div class="text-xs text-amber-400/80 mt-2">{{ __('ui.home.registered_regions') }}</div>
+            <button type="button" class="uniform-card__actions text-left text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ __('ui.home.habitats') }}" aria-haspopup="dialog">
+                {{ __('ui.snake.view_details') }}
+            </button>
+        </div>
+        <template data-card-details-template>
+            <p class="text-sm leading-7 text-slate-200">{{ __('ui.home.registered_regions') }}</p>
+        </template>
+    </article>
 </section>
 <!-- 3. Auto Horizontal Scroll (Infinite Marquee) Spesies Ular -->
 <section id="featured" class="mb-16">
@@ -49,22 +73,35 @@
     </div>
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @forelse ($featuredSnakes as $ular)
-            <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="snake-card block overflow-hidden p-4 transition hover:-translate-y-1">
-                <div class="mb-3 h-40 overflow-hidden rounded-lg bg-emerald-950/40">
+            <article class="snake-card uniform-card p-4" data-card-preview>
+                <div class="uniform-card__body gap-3">
+                <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="block overflow-hidden rounded-lg bg-emerald-950/40">
                     @if ($ular->galeris->isNotEmpty())
-                        <img src="{{ asset($ular->galeris->first()->url_gambar) }}" alt="{{ $ular->display_name }}" class="h-full w-full object-cover">
+                        <img src="{{ asset($ular->galeris->first()->url_gambar) }}" alt="{{ $ular->display_name }}" class="h-28 w-full object-cover">
                     @else
-                        <div class="flex h-full items-center justify-center text-5xl" aria-hidden="true">🐍</div>
+                        <div class="flex h-28 items-center justify-center text-5xl" aria-hidden="true">🐍</div>
                     @endif
-                </div>
-                <h3 class="text-lg font-bold text-white">{{ $ular->display_name }}</h3>
+                </a>
+                <h3 class="uniform-card__title text-lg font-bold text-white">
+                    <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}">{{ $ular->display_name }}</a>
+                </h3>
                 @if ($ular->display_name !== $ular->nama_ilmiah)
-                    <p class="text-sm italic text-gray-300">{{ $ular->nama_ilmiah }}</p>
+                    <p class="truncate text-sm italic text-gray-300">{{ $ular->nama_ilmiah }}</p>
                 @endif
                 <p class="mt-2 text-xs text-gray-400">
                     {{ $ular->tingkatBisa ? __('ui.venom.'.strtolower(str_replace(' ', '_', $ular->tingkatBisa->kategori))) : __('ui.snake.not_recorded') }}
                 </p>
-            </a>
+                <div class="uniform-card__actions flex items-center justify-between gap-3">
+                    <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="text-xs font-semibold text-emerald-300 hover:underline">{{ __('ui.snake.detail') }} →</a>
+                    <button type="button" class="text-xs font-semibold text-slate-300 hover:text-white" data-card-details-trigger data-card-details-title="{{ $ular->display_name }}" aria-haspopup="dialog">
+                        {{ __('ui.snake.view_details') }}
+                    </button>
+                </div>
+                </div>
+                <template data-card-details-template>
+                    @include('management.ular.partials.card-details', ['ular' => $ular])
+                </template>
+            </article>
         @empty
             <p class="text-sm text-gray-400">{{ __('ui.snake.empty') }}</p>
         @endforelse

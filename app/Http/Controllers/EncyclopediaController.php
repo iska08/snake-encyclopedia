@@ -17,7 +17,7 @@ class EncyclopediaController extends Controller
         $search = trim($validated['q'] ?? '');
 
         $ulars = Ular::query()
-            ->with(['taksonomi', 'tingkatBisa', 'galeris'])
+            ->with(['taksonomi', 'tingkatBisa', 'caraBerkembangBiak', 'ciriFisik', 'habitat', 'galeris'])
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $query->where(function (Builder $query) use ($search): void {
                     $query->where('nama_lokal', 'like', "%{$search}%")

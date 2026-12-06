@@ -3,6 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\Education\PenangananGigitan;
+use App\Models\Management\CiriFisik;
+use App\Models\Management\Ular;
+use App\Models\Taxonomy\CaraBerkembangBiak;
 use App\Models\Taxonomy\Taksonomi;
 use App\Models\Taxonomy\TingkatBisa;
 use App\Models\User;
@@ -92,5 +95,53 @@ class AdminReferencePagesTest extends TestCase
             ->assertSee('sidebar-container', false)
             ->assertSee('href="'.route('taxonomy.categories-families.index').'"', false)
             ->assertSee('href="'.route('education.penanganan-gigitan.index').'"', false);
+    }
+
+    public function test_snake_crud_modal_uses_slug_routes_and_loads_only_editable_data(): void
+    {
+        $editor = User::factory()->create(['role' => 'editor']);
+        $taxonomy = Taksonomi::create([
+            'famili' => 'Elapidae',
+            'genus' => 'Naja',
+        ]);
+        $venomCategory = TingkatBisa::create([
+            'kategori' => 'BERBISA TINGGI',
+            'tipe_racun' => 'Neurotoksin',
+        ]);
+        $snake = Ular::create([
+            'taksonomi_id' => $taxonomy->id,
+            'tingkat_bisa_id' => $venomCategory->id,
+            'reproduksi_id' => CaraBerkembangBiak::create([
+                'tipe_reproduksi' => 'Ovipar',
+            ])->id,
+            'author_id' => $editor->id,
+            'nama_lokal' => 'Kobra Jawa',
+            'nama_ilmiah' => 'Naja sputatrix',
+        ]);
+        CiriFisik::create([
+            'ular_id' => $snake->id,
+            'panjang_rata_rata_cm' => 120,
+            'warna_dominan' => 'Cokelat',
+        ]);
+
+        $formDataRoute = route('management.ular.form-data', $snake);
+
+        $this->get($formDataRoute)
+            ->assertRedirectToRoute('login');
+
+        $this->actingAs($editor)
+            ->get(route('management.ular.index'))
+            ->assertOk()
+            ->assertSee('data-open-snake-create', false)
+            ->assertSee('data-open-snake-edit', false)
+            ->assertSee('data-form-data-url="'.$formDataRoute.'"', false)
+            ->assertSee('data-snake-form-modal', false);
+
+        $this->get($formDataRoute)
+            ->assertOk()
+            ->assertJsonPath('ular.slug', $snake->slug)
+            ->assertJsonPath('ular.nama_lokal', 'Kobra Jawa')
+            ->assertJsonPath('ular.ciri_fisik.warna_dominan', 'Cokelat')
+            ->assertJsonMissingPath('ular.author_id');
     }
 }
