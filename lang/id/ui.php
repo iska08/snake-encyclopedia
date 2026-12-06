@@ -42,8 +42,6 @@ return [
         'special_care' => 'Perlu penanganan khusus',
         'habitats' => 'Cakupan Habitat',
         'registered_regions' => 'Wilayah terdaftar',
-        'realtime' => 'Status WebSocket',
-        'listening' => 'Mendengarkan di port 8080',
         'featured' => 'Spesies Unggulan',
         'browse_species' => 'Jelajahi semua spesies',
         'pause_hint' => 'Arahkan kursor ke kartu untuk menghentikan gulir otomatis',

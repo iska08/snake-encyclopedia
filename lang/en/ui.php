@@ -42,8 +42,6 @@ return [
         'special_care' => 'Requires special care',
         'habitats' => 'Habitats Covered',
         'registered_regions' => 'Recorded regions',
-        'realtime' => 'WebSocket Status',
-        'listening' => 'Listening on port 8080',
         'featured' => 'Featured Species',
         'browse_species' => 'Browse all species',
         'pause_hint' => 'Hover over a card to pause the automatic scroll',

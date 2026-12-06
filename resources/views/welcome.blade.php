@@ -17,7 +17,7 @@
     </a>
 </section>
 <!-- 2. Ringkasan Beberapa Tabel (Summary Cards) -->
-<section id="habitats" class="grid scroll-mt-28 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<section id="habitats" class="grid scroll-mt-28 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     <div class="snake-card p-6">
         <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.total_species') }}</div>
         <div class="text-3xl font-extrabold text-white">{{ $totalSpecies ?? 128 }}</div>
@@ -34,11 +34,6 @@
         <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.habitats') }}</div>
         <div class="text-3xl font-extrabold text-amber-500">{{ $habitatCount ?? 18 }}</div>
         <div class="text-xs text-amber-400/80 mt-2">{{ __('ui.home.registered_regions') }}</div>
-    </div>
-    <div class="snake-card p-6">
-        <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.realtime') }}</div>
-        <div class="text-3xl font-extrabold text-emerald-400">Reverb ON</div>
-        <div class="text-xs text-emerald-400/80 mt-2">{{ __('ui.home.listening') }}</div>
     </div>
 </section>
 <!-- 3. Auto Horizontal Scroll (Infinite Marquee) Spesies Ular -->
