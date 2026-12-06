@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manajemen Taksonomi - Snake Encyclopedia</title>
+    <title>{{ __('ui.taxonomy.title') }} - {{ __('ui.site.name') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,12 +18,12 @@
             <!-- Title & Create Trigger -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="taksonomi-title">Manajemen Taksonomi</h2>
-                    <p class="taksonomi-subtitle">Kelola data hirarki klasifikasi ilmiah ular</p>
+                    <h2 class="taksonomi-title">{{ __('ui.taxonomy.title') }}</h2>
+                    <p class="taksonomi-subtitle">{{ __('ui.taxonomy.description') }}</p>
                 </div>
                 <button type="button" onclick="openCreateModal()" class="btn-primary shadow-lg shadow-emerald-950/50">
                     <span>➕</span>
-                    <span>Tambah Taksonomi Baru</span>
+                    <span>{{ __('ui.taxonomy.add') }}</span>
                 </button>
             </div>
             <!-- Flash Notification -->
@@ -35,11 +35,11 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Famili</th>
-                                <th>Genus</th>
-                                <th>Ordo</th>
-                                <th>Kelas</th>
-                                <th class="text-right">Aksi</th>
+                                <th>{{ __('ui.taxonomy.family') }}</th>
+                                <th>{{ __('ui.taxonomy.genus') }}</th>
+                                <th>{{ __('ui.taxonomy.order') }}</th>
+                                <th>{{ __('ui.taxonomy.class') }}</th>
+                                <th class="text-right">{{ __('ui.taxonomy.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody id="taksonomi-table-body">
@@ -52,7 +52,7 @@
                                         <div>
                                             <span class="text-white font-medium">{{ $taksonomi->famili }}</span>
                                             @if($taksonomi->subfamili)
-                                                <span class="taksonomi-badge-sub">Subfamili: {{ $taksonomi->subfamili }}</span>
+                                                <span class="taksonomi-badge-sub">{{ __('ui.taxonomy.subfamily') }}: {{ $taksonomi->subfamili }}</span>
                                             @endif
                                         </div>
                                     </td>
@@ -66,13 +66,13 @@
                                     <td class="text-right">
                                         <div class="taksonomi-actions">
                                             <a href="{{ route('taxonomy.taksonomi.show', $taksonomi->id) }}" class="btn-secondary text-xs px-3 py-1.5">
-                                                Detail
+                                                {{ __('ui.taxonomy.detail') }}
                                             </a>
                                             <button type="button" onclick="openEditModal({{ json_encode($taksonomi) }})" class="btn-secondary text-xs px-3 py-1.5">
-                                                Edit
+                                                {{ __('ui.taxonomy.edit') }}
                                             </button>
                                             <button type="button" onclick="openDeleteModal('{{ route('taxonomy.taksonomi.destroy', $taksonomi->id) }}', {{ $taksonomi->id }})" class="btn-danger">
-                                                Hapus
+                                                {{ __('ui.taxonomy.delete') }}
                                             </button>
                                         </div>
                                     </td>
@@ -80,7 +80,7 @@
                             @empty
                                 <tr id="taksonomi-empty-row">
                                     <td colspan="6" class="taksonomi-empty">
-                                        Belum ada data taksonomi. Klik "Tambah Taksonomi Baru" untuk menambahkan.
+                                        {{ __('ui.taxonomy.empty') }}
                                     </td>
                                 </tr>
                             @endforelse
@@ -95,7 +95,7 @@
     <div id="taksonomi-form-modal" class="modal-overlay hidden">
         <div class="modal-card max-w-lg mx-4 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 id="modal-title" class="text-base font-bold text-white">Tambah Taksonomi Baru</h3>
+                <h3 id="modal-title" class="text-base font-bold text-white">{{ __('ui.taxonomy.add') }}</h3>
                 <button type="button" onclick="closeTaksonomiModal()" class="text-slate-400 hover:text-white">✕</button>
             </div>
             <form id="taksonomi-form" action="{{ route('taxonomy.taksonomi.store') }}" method="POST" class="space-y-4">
@@ -104,41 +104,41 @@
                 <input type="hidden" id="edit-id" name="edit_id" value="">
                 <div class="taksonomi-form-grid">
                     <div>
-                        <label class="taksonomi-label">Kerajaan <span class="taksonomi-required">*</span></label>
+                        <label class="taksonomi-label">{{ __('ui.taxonomy.kingdom') }} <span class="taksonomi-required">*</span></label>
                         <input type="text" id="input-kerajaan" name="kerajaan" value="Animalia" required class="form-input">
                     </div>
                     <div>
-                        <label class="taksonomi-label">Filum <span class="taksonomi-required">*</span></label>
+                        <label class="taksonomi-label">{{ __('ui.taxonomy.phylum') }} <span class="taksonomi-required">*</span></label>
                         <input type="text" id="input-filum" name="filum" value="Chordata" required class="form-input">
                     </div>
                     <div>
-                        <label class="taksonomi-label">Kelas <span class="taksonomi-required">*</span></label>
+                        <label class="taksonomi-label">{{ __('ui.taxonomy.class') }} <span class="taksonomi-required">*</span></label>
                         <input type="text" id="input-kelas" name="kelas" value="Reptilia" required class="form-input">
                     </div>
                     <div>
-                        <label class="taksonomi-label">Ordo <span class="taksonomi-required">*</span></label>
+                        <label class="taksonomi-label">{{ __('ui.taxonomy.order') }} <span class="taksonomi-required">*</span></label>
                         <input type="text" id="input-ordo" name="ordo" value="Squamata" required class="form-input">
                     </div>
                     <div>
-                        <label class="taksonomi-label">Subordo</label>
+                        <label class="taksonomi-label">{{ __('ui.taxonomy.suborder') }}</label>
                         <input type="text" id="input-subordo" name="subordo" value="Serpentes" class="form-input">
                     </div>
                     <div>
-                        <label class="taksonomi-label">Famili <span class="taksonomi-required">*</span></label>
-                        <input type="text" id="input-famili" name="famili" required class="form-input" placeholder="Contoh: Elapidae">
+                        <label class="taksonomi-label">{{ __('ui.taxonomy.family') }} <span class="taksonomi-required">*</span></label>
+                        <input type="text" id="input-famili" name="famili" required class="form-input" placeholder="{{ __('ui.taxonomy.example_family') }}">
                     </div>
                     <div>
-                        <label class="taksonomi-label">Subfamili</label>
-                        <input type="text" id="input-subfamili" name="subfamili" class="form-input" placeholder="Subfamili (Opsional)">
+                        <label class="taksonomi-label">{{ __('ui.taxonomy.subfamily') }}</label>
+                        <input type="text" id="input-subfamili" name="subfamili" class="form-input" placeholder="{{ __('ui.taxonomy.optional_subfamily') }}">
                     </div>
                     <div>
-                        <label class="taksonomi-label">Genus <span class="taksonomi-required">*</span></label>
-                        <input type="text" id="input-genus" name="genus" required class="form-input" placeholder="Contoh: Naja">
+                        <label class="taksonomi-label">{{ __('ui.taxonomy.genus') }} <span class="taksonomi-required">*</span></label>
+                        <input type="text" id="input-genus" name="genus" required class="form-input" placeholder="{{ __('ui.taxonomy.example_genus') }}">
                     </div>
                 </div>
                 <div class="taksonomi-form-actions">
-                    <button type="button" onclick="closeTaksonomiModal()" class="btn-secondary flex-1">Batal</button>
-                    <button type="submit" id="submit-btn" class="btn-primary flex-1">Simpan</button>
+                    <button type="button" onclick="closeTaksonomiModal()" class="btn-secondary flex-1">{{ __('ui.taxonomy.cancel') }}</button>
+                    <button type="submit" id="submit-btn" class="btn-primary flex-1">{{ __('ui.taxonomy.save') }}</button>
                 </div>
             </form>
         </div>
@@ -148,14 +148,14 @@
         <div class="modal-card mx-4 shadow-2xl space-y-4">
             <div class="text-center">
                 <span class="text-4xl block mb-2">🗑️</span>
-                <h3 class="text-lg font-bold text-white">Hapus Taksonomi</h3>
-                <p class="text-xs text-slate-400 mt-1">Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin?</p>
+                <h3 class="text-lg font-bold text-white">{{ __('ui.taxonomy.delete') }} {{ __('ui.taxonomy.title') }}</h3>
+                <p class="text-xs text-slate-400 mt-1">{{ __('ui.taxonomy.delete_confirm') }}</p>
             </div>
             <form id="delete-form" action="" method="POST" class="flex items-center gap-3 pt-2">
                 @csrf
                 @method('DELETE')
-                <button type="button" onclick="closeDeleteModal()" class="btn-secondary flex-1">Batal</button>
-                <button type="submit" id="delete-confirm-btn" class="btn-danger flex-1 py-2.5">Ya, Hapus</button>
+                <button type="button" onclick="closeDeleteModal()" class="btn-secondary flex-1">{{ __('ui.taxonomy.cancel') }}</button>
+                <button type="submit" id="delete-confirm-btn" class="btn-danger flex-1 py-2.5">{{ __('ui.taxonomy.delete_yes') }}</button>
             </form>
         </div>
     </div>
@@ -167,16 +167,34 @@
         
         // CSRF Token Setup
         const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+        const ui = {{ \Illuminate\Support\Js::from([
+            'add' => __('ui.taxonomy.add'),
+            'edit' => __('ui.taxonomy.edit'),
+            'save' => __('ui.taxonomy.save'),
+            'update' => __('ui.taxonomy.update'),
+            'delete' => __('ui.taxonomy.delete_yes'),
+            'saving' => __('ui.users.saving'),
+            'deleting' => __('ui.users.deleting'),
+            'created' => __('ui.taxonomy.created'),
+            'saved' => __('ui.taxonomy.saved'),
+            'deleted' => __('ui.taxonomy.deleted'),
+            'error' => __('ui.flash.generic_error'),
+            'checkForm' => __('ui.flash.check_form'),
+            'serverError' => __('ui.flash.server_error'),
+            'detail' => __('ui.taxonomy.detail'),
+            'empty' => __('ui.taxonomy.empty'),
+            'subfamily' => __('ui.taxonomy.subfamily'),
+        ]) }};
 
         // ============================================
         // CREATE Modal
         // ============================================
         function openCreateModal() {
-            document.getElementById('modal-title').innerText = 'Tambah Taksonomi Baru';
+            document.getElementById('modal-title').innerText = ui.add;
             document.getElementById('taksonomi-form').action = "{{ route('taxonomy.taksonomi.store') }}";
             document.getElementById('form-method').value = 'POST';
             document.getElementById('edit-id').value = '';
-            document.getElementById('submit-btn').innerText = 'Simpan';
+            document.getElementById('submit-btn').innerText = ui.save;
             document.getElementById('submit-btn').disabled = false;
 
             // Reset form
@@ -199,11 +217,11 @@
         // EDIT Modal
         // ============================================
         function openEditModal(taksonomi) {
-            document.getElementById('modal-title').innerText = 'Edit Taksonomi';
+            document.getElementById('modal-title').innerText = ui.edit;
             document.getElementById('taksonomi-form').action = `/taxonomy/taksonomi/${taksonomi.id}`;
             document.getElementById('form-method').value = 'PUT';
             document.getElementById('edit-id').value = taksonomi.id;
-            document.getElementById('submit-btn').innerText = 'Perbarui';
+            document.getElementById('submit-btn').innerText = ui.update;
             document.getElementById('submit-btn').disabled = false;
 
             // Isi form dengan data
@@ -229,7 +247,7 @@
             document.getElementById('taksonomi-form-modal').classList.add('hidden');
             // Reset submit button
             document.getElementById('submit-btn').disabled = false;
-            document.getElementById('submit-btn').innerText = 'Simpan';
+            document.getElementById('submit-btn').innerText = ui.save;
         }
 
         // ============================================
@@ -242,14 +260,14 @@
             document.getElementById('delete-form').action = actionUrl;
             document.getElementById('delete-modal').classList.remove('hidden');
             document.getElementById('delete-confirm-btn').disabled = false;
-            document.getElementById('delete-confirm-btn').innerText = 'Ya, Hapus';
+            document.getElementById('delete-confirm-btn').innerText = ui.delete;
         }
 
         function closeDeleteModal() {
             document.getElementById('delete-modal').classList.add('hidden');
             deleteId = null;
             document.getElementById('delete-confirm-btn').disabled = false;
-            document.getElementById('delete-confirm-btn').innerText = 'Ya, Hapus';
+            document.getElementById('delete-confirm-btn').innerText = ui.delete;
         }
 
         // ============================================
@@ -267,7 +285,7 @@
             // Disable button
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
-            submitBtn.innerText = 'Menyimpan...';
+            submitBtn.innerText = ui.saving;
 
             // Hapus error sebelumnya
             document.querySelectorAll('.form-error').forEach(el => el.remove());
@@ -295,14 +313,14 @@
                     if (isEdit) {
                         // Update row di tabel
                         updateTableRow(data.data);
-                        showFlashMessage('success', 'Data Taksonomi berhasil diperbarui.');
+                        showFlashMessage('success', ui.saved);
                     } else {
                         // Tambah row baru di tabel
                         addTableRow(data.data);
-                        showFlashMessage('success', 'Data Taksonomi berhasil ditambahkan.');
+                        showFlashMessage('success', ui.created);
                     }
                 } else {
-                    showFlashMessage('error', data.message || 'Terjadi kesalahan.');
+                    showFlashMessage('error', data.message || ui.error);
                 }
             })
             .catch(error => {
@@ -320,16 +338,16 @@
                             input.parentNode.appendChild(errorMsg);
                         }
                     });
-                    showFlashMessage('error', 'Mohon periksa kembali form yang diisi.');
+                    showFlashMessage('error', ui.checkForm);
                 } else if (error.data && error.data.message) {
                     showFlashMessage('error', error.data.message);
                 } else {
-                    showFlashMessage('error', 'Terjadi kesalahan pada server. Silahkan coba lagi.');
+                    showFlashMessage('error', ui.serverError);
                 }
 
                 // Enable button kembali
                 submitBtn.disabled = false;
-                submitBtn.innerText = isEdit ? 'Perbarui' : 'Simpan';
+                submitBtn.innerText = isEdit ? ui.update : ui.save;
             });
         });
 
@@ -346,7 +364,7 @@
             // Disable button
             const deleteBtn = document.getElementById('delete-confirm-btn');
             deleteBtn.disabled = true;
-            deleteBtn.innerText = 'Menghapus...';
+            deleteBtn.innerText = ui.deleting;
 
             fetch(url, {
                 method: 'POST',
@@ -367,9 +385,9 @@
                 if (data.success) {
                     closeDeleteModal();
                     removeTableRow(data.id);
-                    showFlashMessage('success', 'Data Taksonomi berhasil dihapus.');
+                    showFlashMessage('success', ui.deleted);
                 } else {
-                    showFlashMessage('error', data.message || 'Terjadi kesalahan.');
+                    showFlashMessage('error', data.message || ui.error);
                 }
             })
             .catch(error => {
@@ -377,12 +395,12 @@
                 if (error.data && error.data.message) {
                     showFlashMessage('error', error.data.message);
                 } else {
-                    showFlashMessage('error', 'Terjadi kesalahan pada server. Silahkan coba lagi.');
+                    showFlashMessage('error', ui.serverError);
                 }
 
                 // Enable button kembali
                 deleteBtn.disabled = false;
-                deleteBtn.innerText = 'Ya, Hapus';
+                deleteBtn.innerText = ui.delete;
             });
         });
 
@@ -408,7 +426,7 @@
                 <td>
                     <div>
                         <span class="text-white font-medium">${data.famili}</span>
-                        ${data.subfamili ? `<span class="taksonomi-badge-sub">Subfamili: ${data.subfamili}</span>` : ''}
+                        ${data.subfamili ? `<span class="taksonomi-badge-sub">${ui.subfamily}: ${data.subfamili}</span>` : ''}
                     </div>
                 </td>
                 <td>
@@ -419,13 +437,13 @@
                 <td class="text-right">
                     <div class="taksonomi-actions">
                         <a href="/taxonomy/taksonomi/${data.id}" class="btn-secondary text-xs px-3 py-1.5">
-                            Detail
+                            ${ui.detail}
                         </a>
                         <button type="button" onclick="openEditModal(${JSON.stringify(data).replace(/"/g, '&quot;')})" class="btn-secondary text-xs px-3 py-1.5">
-                            Edit
+                            ${ui.edit}
                         </button>
                         <button type="button" onclick="openDeleteModal('/taxonomy/taksonomi/${data.id}', ${data.id})" class="btn-danger">
-                            Hapus
+                            ${ui.delete}
                         </button>
                     </div>
                 </td>
@@ -452,7 +470,7 @@
                 cells[1].innerHTML = `
                     <div>
                         <span class="text-white font-medium">${data.famili}</span>
-                        ${data.subfamili ? `<span class="taksonomi-badge-sub">Subfamili: ${data.subfamili}</span>` : ''}
+                        ${data.subfamili ? `<span class="taksonomi-badge-sub">${ui.subfamily}: ${data.subfamili}</span>` : ''}
                     </div>
                 `;
                 cells[2].innerHTML = `<span class="taksonomi-badge">${data.genus}</span>`;
@@ -461,13 +479,13 @@
                 cells[5].innerHTML = `
                     <div class="taksonomi-actions">
                         <a href="/taxonomy/taksonomi/${data.id}" class="btn-secondary text-xs px-3 py-1.5">
-                            Detail
+                            ${ui.detail}
                         </a>
                         <button type="button" onclick="openEditModal(${JSON.stringify(data).replace(/"/g, '&quot;')})" class="btn-secondary text-xs px-3 py-1.5">
-                            Edit
+                            ${ui.edit}
                         </button>
                         <button type="button" onclick="openDeleteModal('/taxonomy/taksonomi/${data.id}', ${data.id})" class="btn-danger">
-                            Hapus
+                            ${ui.delete}
                         </button>
                     </div>
                 `;
@@ -492,7 +510,7 @@
                     tbody.innerHTML = `
                         <tr id="taksonomi-empty-row">
                             <td colspan="6" class="taksonomi-empty">
-                                Belum ada data taksonomi. Klik "Tambah Taksonomi Baru" untuk menambahkan.
+                                ${ui.empty}
                             </td>
                         </tr>
                     `;

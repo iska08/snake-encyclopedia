@@ -3,7 +3,6 @@
 namespace App\Models\Rescue;
 
 use App\Models\Management\Ular;
-use App\Models\Management\UlarAlatRescue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
@@ -21,8 +20,8 @@ class AlatRescue extends Model
         'gambar_alat',
     ];
 
-    public function ular(): BelongsToMany
+    public function ulars(): BelongsToMany
     {
-        return $this->belongsToMany(Ular::class, 'ular_alat_rescue', 'alat_id', 'ular_id')->using(UlarAlatRescue::class);
+        return $this->belongsToMany(Ular::class, 'ular_alat_rescues', 'alat_id', 'ular_id')->using(UlarAlatRescue::class);
     }
 }

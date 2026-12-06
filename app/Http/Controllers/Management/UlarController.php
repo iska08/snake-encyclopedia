@@ -48,15 +48,14 @@ class UlarController extends Controller
             'taksonomi_id' => 'required|exists:taksonomis,id',
             'tingkat_bisa_id' => 'required|exists:tingkat_bisas,id',
             'reproduksi_id' => 'required|exists:cara_berkembang_biaks,id',
-            'nama_lokal' => 'required|string|max:255',
-            'nama_ilmiah' => 'required|string|max:255',
-            'nama_inggris' => 'nullable|string|max:255',
-            'status_konservasi' => 'required|string|max:50',
+            'nama_lokal' => 'required|string|max:100',
+            'nama_ilmiah' => 'required|string|max:100',
+            'nama_inggris' => 'nullable|string|max:100',
+            'status_konservasi' => 'nullable|in:LC,NT,VU,EN,CR,EW,EX',
             'deskripsi_umum' => 'nullable|string',
         ]);
 
-        // Mengisi author_id secara otomatis dari ID user yang sedang login
-        $validatedData['author_id'] = auth()->id() ?? 1;
+        $validatedData['author_id'] = auth()->id();
 
         // Menyimpan data ke database
         $ular = Ular::create($validatedData);
@@ -65,7 +64,7 @@ class UlarController extends Controller
         event(new DataUpdatedEvent('ular', 'created', $ular));
 
         return redirect()->route('management.ular.index')
-            ->with('success', 'Data Ular berhasil ditambahkan.');
+            ->with('success', __('ui.snake.created'));
     }
 
     /**
@@ -100,10 +99,10 @@ class UlarController extends Controller
             'taksonomi_id' => 'required|exists:taksonomis,id',
             'tingkat_bisa_id' => 'required|exists:tingkat_bisas,id',
             'reproduksi_id' => 'required|exists:cara_berkembang_biaks,id',
-            'nama_lokal' => 'required|string|max:255',
-            'nama_ilmiah' => 'required|string|max:255',
-            'nama_inggris' => 'nullable|string|max:255',
-            'status_konservasi' => 'required|string|max:50',
+            'nama_lokal' => 'required|string|max:100',
+            'nama_ilmiah' => 'required|string|max:100',
+            'nama_inggris' => 'nullable|string|max:100',
+            'status_konservasi' => 'nullable|in:LC,NT,VU,EN,CR,EW,EX',
             'deskripsi_umum' => 'nullable|string',
         ]);
 
@@ -114,7 +113,7 @@ class UlarController extends Controller
         event(new DataUpdatedEvent('ular', 'updated', $ular));
 
         return redirect()->route('management.ular.index')
-            ->with('success', 'Data Ular berhasil diperbarui.');
+            ->with('success', __('ui.snake.saved'));
     }
 
     /**
@@ -129,6 +128,6 @@ class UlarController extends Controller
         event(new DataUpdatedEvent('ular', 'deleted', ['id' => $id]));
 
         return redirect()->route('management.ular.index')
-            ->with('success', 'Data Ular berhasil dihapus.');
+            ->with('success', __('ui.snake.deleted'));
     }
 }

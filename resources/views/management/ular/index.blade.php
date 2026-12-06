@@ -1,12 +1,12 @@
 @extends('layouts.app')
-@content
+@section('content')
 <div class="flex justify-between items-center mb-6">
     <div>
-        <h2 class="text-2xl font-bold text-gray-800">Management Data Ular</h2>
-        <p class="text-sm text-gray-500">Daftar seluruh spesies ular terdaftar dalam sistem.</p>
+        <h2 class="text-2xl font-bold text-gray-800">{{ __('ui.snake.list_title') }}</h2>
+        <p class="text-sm text-gray-500">{{ __('ui.snake.list_description') }}</p>
     </div>
     <a href="{{ route('management.ular.create') }}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-medium shadow-sm">
-        + Tambah Ular Baru
+        + {{ __('ui.snake.add') }}
     </a>
 </div>
 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
@@ -14,11 +14,11 @@
         <thead>
             <tr class="bg-slate-50 border-b border-gray-200 text-xs font-semibold text-gray-600 uppercase tracking-wider">
                 <th class="p-4">ID</th>
-                <th class="p-4">Nama Lokal</th>
-                <th class="p-4">Nama Ilmiah</th>
-                <th class="p-4">Tingkat Bisa</th>
-                <th class="p-4">Status Konservasi</th>
-                <th class="p-4 text-center">Aksi</th>
+                <th class="p-4">{{ __('ui.snake.local_name') }}</th>
+                <th class="p-4">{{ __('ui.snake.scientific_name') }}</th>
+                <th class="p-4">{{ __('ui.snake.venom_level') }}</th>
+                <th class="p-4">{{ __('ui.snake.conservation') }}</th>
+                <th class="p-4 text-center">{{ __('ui.snake.actions') }}</th>
             </tr>
         </thead>
         <tbody id="ular-table-body" class="divide-y divide-gray-200 text-sm">
@@ -30,24 +30,26 @@
                 <td class="p-4">
                     <span class="px-2 py-1 rounded-full text-xs font-bold 
                         {{ $ular->tingkatBisa->kategori === 'BERBISA TINGGI' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700' }}">
-                        {{ $ular->tingkatBisa->kategori ?? '-' }}
+                        {{ $ular->tingkatBisa ? __('ui.venom.'.strtolower(str_replace(' ', '_', $ular->tingkatBisa->kategori))) : '-' }}
                     </span>
                 </td>
                 <td class="p-4 font-medium">{{ $ular->status_konservasi }}</td>
                 <td class="p-4 text-center space-x-2">
-                    <a href="{{ route('management.ular.show', $ular->id) }}" class="text-blue-600 hover:underline">Detail</a>
-                    <a href="{{ route('management.ular.edit', $ular->id) }}" class="text-amber-600 hover:underline">Edit</a>
+                    <a href="{{ route('management.ular.show', $ular->id) }}" class="text-blue-600 hover:underline">{{ __('ui.snake.detail') }}</a>
+                    @if (auth()->user()->hasRole(['admin', 'editor']))
+                        <a href="{{ route('management.ular.edit', $ular->id) }}" class="text-amber-600 hover:underline">{{ __('ui.snake.edit') }}</a>
+                    @endif
                 </td>
             </tr>
             @empty
             <tr>
-                <td colspan="6" class="p-6 text-center text-gray-500">Belum ada data ular.</td>
+                <td colspan="6" class="p-6 text-center text-gray-500">{{ __('ui.snake.empty') }}</td>
             </tr>
             @endforelse
         </tbody>
     </table>
 </div>
-@endcontent
+@endsection
 @push('scripts')
 <script>
     /**
@@ -64,10 +66,10 @@
                         <td class="p-4 font-mono text-gray-500">${event.data.id}</td>
                         <td class="p-4 font-semibold text-gray-900">${event.data.nama_lokal}</td>
                         <td class="p-4 italic text-gray-600">${event.data.nama_ilmiah}</td>
-                        <td class="p-4"><span class="px-2 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">Baru Ditambahkan</span></td>
+                        <td class="p-4"><span class="px-2 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">{{ __('ui.snake.new_badge') }}</span></td>
                         <td class="p-4 font-medium">${event.data.status_konservasi}</td>
                         <td class="p-4 text-center">
-                            <a href="/management/ular/${event.data.id}" class="text-blue-600 hover:underline">Detail</a>
+                            <a href="/management/ular/${event.data.id}" class="text-blue-600 hover:underline">{{ __('ui.snake.detail') }}</a>
                         </td>
                     </tr>
                 `;

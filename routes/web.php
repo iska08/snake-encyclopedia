@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EncyclopediaController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\Management\UlarController;
 use App\Http\Controllers\Taxonomy\TaksonomiController;
 use App\Http\Controllers\UserController;
@@ -10,6 +12,9 @@ use Illuminate\Support\Facades\Route;
 
 // Public Route
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/ensiklopedia', [EncyclopediaController::class, 'index'])->name('encyclopedia.index');
+Route::get('/ensiklopedia/{ular}', [EncyclopediaController::class, 'show'])->name('encyclopedia.show');
+Route::post('/language', [LanguageController::class, 'update'])->name('language.update');
 
 // Guest Only Route
 Route::middleware('guest')->group(function () {

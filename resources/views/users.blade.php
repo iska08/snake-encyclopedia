@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manajemen User - Snake Encyclopedia</title>
+    <title>{{ __('ui.users.title') }} - {{ __('ui.site.name') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,12 +18,12 @@
             <!-- Title & Create Trigger -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h2 class="users-title">Manajemen Pengguna</h2>
-                    <p class="users-subtitle">Kelola data akun, peran akses, dan kredensial pengguna sistem.</p>
+                    <h2 class="users-title">{{ __('ui.users.title') }}</h2>
+                    <p class="users-subtitle">{{ __('ui.users.description') }}</p>
                 </div>
                 <button type="button" onclick="openCreateModal()" class="btn-primary shadow-lg shadow-emerald-950/50">
                     <span>➕</span>
-                    <span>Tambah User Baru</span>
+                    <span>{{ __('ui.users.add') }}</span>
                 </button>
             </div>
             <!-- Flash Notification -->
@@ -34,10 +34,10 @@
                     <table class="users-table">
                         <thead>
                             <tr>
-                                <th>Pengguna</th>
-                                <th>Username</th>
-                                <th>Role</th>
-                                <th class="text-right">Aksi</th>
+                                <th>{{ __('ui.users.user') }}</th>
+                                <th>{{ __('ui.users.username') }}</th>
+                                <th>{{ __('ui.users.role') }}</th>
+                                <th class="text-right">{{ __('ui.users.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody id="users-table-body">
@@ -69,19 +69,19 @@
                                             }
                                         @endphp
                                         <span class="{{ $badgeClass }}">
-                                            {{ $user->role ?? 'Contributor' }}
+                                            {{ __('ui.users.'.$user->role) }}
                                         </span>
                                     </td>
                                     <td class="text-right">
                                         <div class="users-actions">
                                             <a href="{{ route('users.show', $user->id) }}" class="btn-secondary text-xs px-3 py-1.5">
-                                                Detail
+                                                {{ __('ui.users.detail') }}
                                             </a>
                                             <button type="button" onclick="openEditModal({{ json_encode($user) }})" class="btn-secondary text-xs px-3 py-1.5">
-                                                Edit
+                                                {{ __('ui.users.edit') }}
                                             </button>
                                             <button type="button" onclick="openDeleteModal('{{ route('users.destroy', $user->id) }}', {{ $user->id }})" class="btn-danger">
-                                                Hapus
+                                                {{ __('ui.users.delete') }}
                                             </button>
                                         </div>
                                     </td>
@@ -89,7 +89,7 @@
                             @empty
                                 <tr id="users-empty-row">
                                     <td colspan="4" class="users-empty">
-                                        Belum ada data user. Klik "Tambah User Baru" untuk menambahkan.
+                                        {{ __('ui.users.empty') }}
                                     </td>
                                 </tr>
                             @endforelse
@@ -109,7 +109,7 @@
     <div id="user-form-modal" class="modal-overlay hidden">
         <div class="modal-card max-w-lg mx-4 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 id="modal-title" class="text-base font-bold text-white">Tambah User Baru</h3>
+                <h3 id="modal-title" class="text-base font-bold text-white">{{ __('ui.users.add_title') }}</h3>
                 <button type="button" onclick="closeUserModal()" class="text-slate-400 hover:text-white">✕</button>
             </div>
             <form id="user-form" action="{{ route('users.store') }}" method="POST" class="space-y-4">
@@ -117,37 +117,37 @@
                 <input type="hidden" id="form-method" name="_method" value="POST">
                 <input type="hidden" id="edit-id" name="edit_id" value="">
                 <div>
-                    <label class="users-label">Nama Lengkap <span class="users-required">*</span></label>
-                    <input type="text" id="input-name" name="name" required class="form-input" placeholder="Masukkan nama lengkap">
+                    <label class="users-label">{{ __('ui.users.full_name') }} <span class="users-required">*</span></label>
+                    <input type="text" id="input-name" name="name" required class="form-input" placeholder="{{ __('ui.users.name_placeholder') }}">
                 </div>
                 <div class="users-form-grid">
                     <div>
-                        <label class="users-label">Username <span class="users-required">*</span></label>
-                        <input type="text" id="input-username" name="username" required class="form-input" placeholder="Username">
+                        <label class="users-label">{{ __('ui.users.username') }} <span class="users-required">*</span></label>
+                        <input type="text" id="input-username" name="username" required class="form-input" placeholder="{{ __('ui.users.username') }}">
                     </div>
                     <div>
-                        <label class="users-label">Role <span class="users-required">*</span></label>
+                        <label class="users-label">{{ __('ui.users.role') }} <span class="users-required">*</span></label>
                         <select id="input-role" name="role" class="form-input">
-                            <option value="contributor">Contributor</option>
-                            <option value="editor">Editor</option>
-                            <option value="admin">Admin</option>
+                            <option value="contributor">{{ __('ui.users.contributor') }}</option>
+                            <option value="editor">{{ __('ui.users.editor') }}</option>
+                            <option value="admin">{{ __('ui.users.admin') }}</option>
                         </select>
                     </div>
                 </div>
                 <div>
-                    <label class="users-label">Email <span class="users-required">*</span></label>
-                    <input type="email" id="input-email" name="email" required class="form-input" placeholder="email@contoh.com">
+                    <label class="users-label">{{ __('ui.users.email') }} <span class="users-required">*</span></label>
+                    <input type="email" id="input-email" name="email" required class="form-input" placeholder="{{ __('ui.users.email_placeholder') }}">
                 </div>
                 <div>
                     <label class="users-label">
-                        Password <span class="users-required" id="password-required">*</span>
-                        <span id="password-hint" class="users-password-hint hidden">(Kosongkan jika tidak diubah)</span>
+                        {{ __('ui.users.password') }} <span class="users-required" id="password-required">*</span>
+                        <span id="password-hint" class="users-password-hint hidden">{{ __('ui.users.password_unchanged') }}</span>
                     </label>
                     <input type="password" id="input-password" name="password" class="form-input" placeholder="••••••••">
                 </div>
                 <div class="users-form-actions">
-                    <button type="button" onclick="closeUserModal()" class="btn-secondary flex-1">Batal</button>
-                    <button type="submit" id="submit-btn" class="btn-primary flex-1">Simpan</button>
+                    <button type="button" onclick="closeUserModal()" class="btn-secondary flex-1">{{ __('ui.users.cancel') }}</button>
+                    <button type="submit" id="submit-btn" class="btn-primary flex-1">{{ __('ui.users.save') }}</button>
                 </div>
             </form>
         </div>
@@ -157,14 +157,14 @@
         <div class="modal-card mx-4 shadow-2xl space-y-4">
             <div class="text-center">
                 <span class="text-4xl block mb-2">🗑️</span>
-                <h3 class="text-lg font-bold text-white">Hapus Pengguna</h3>
-                <p class="text-xs text-slate-400 mt-1">Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin?</p>
+                <h3 class="text-lg font-bold text-white">{{ __('ui.users.delete_title') }}</h3>
+                <p class="text-xs text-slate-400 mt-1">{{ __('ui.users.delete_confirm') }}</p>
             </div>
             <form id="delete-form" action="" method="POST" class="flex items-center gap-3 pt-2">
                 @csrf
                 @method('DELETE')
-                <button type="button" onclick="closeDeleteModal()" class="btn-secondary flex-1">Batal</button>
-                <button type="submit" id="delete-confirm-btn" class="btn-danger flex-1 py-2.5">Ya, Hapus</button>
+                <button type="button" onclick="closeDeleteModal()" class="btn-secondary flex-1">{{ __('ui.users.cancel') }}</button>
+                <button type="submit" id="delete-confirm-btn" class="btn-danger flex-1 py-2.5">{{ __('ui.users.delete_yes') }}</button>
             </form>
         </div>
     </div>
@@ -175,16 +175,38 @@
         // ============================================
         
         const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+        const ui = {{ \Illuminate\Support\Js::from([
+            'add' => __('ui.users.add_title'),
+            'edit' => __('ui.users.edit_title'),
+            'empty' => __('ui.users.empty'),
+            'save' => __('ui.users.save'),
+            'update' => __('ui.taxonomy.update'),
+            'delete' => __('ui.users.delete_yes'),
+            'saving' => __('ui.users.saving'),
+            'deleting' => __('ui.users.deleting'),
+            'created' => __('ui.users.created'),
+            'saved' => __('ui.users.saved'),
+            'deleted' => __('ui.users.deleted'),
+            'error' => __('ui.users.error'),
+            'checkForm' => __('ui.users.check_form'),
+            'serverError' => __('ui.users.server_error'),
+            'detail' => __('ui.users.detail'),
+            'editAction' => __('ui.users.edit'),
+            'deleteAction' => __('ui.users.delete'),
+            'contributor' => __('ui.users.contributor'),
+            'editor' => __('ui.users.editor'),
+            'admin' => __('ui.users.admin'),
+        ]) }};
 
         // ============================================
         // CREATE Modal
         // ============================================
         function openCreateModal() {
-            document.getElementById('modal-title').innerText = 'Tambah User Baru';
+            document.getElementById('modal-title').innerText = ui.add;
             document.getElementById('user-form').action = "{{ route('users.store') }}";
             document.getElementById('form-method').value = 'POST';
             document.getElementById('edit-id').value = '';
-            document.getElementById('submit-btn').innerText = 'Simpan';
+            document.getElementById('submit-btn').innerText = ui.save;
             document.getElementById('submit-btn').disabled = false;
 
             document.getElementById('input-name').value = '';
@@ -205,11 +227,11 @@
         // EDIT Modal
         // ============================================
         function openEditModal(user) {
-            document.getElementById('modal-title').innerText = 'Edit Data User';
+            document.getElementById('modal-title').innerText = ui.edit;
             document.getElementById('user-form').action = `/users/${user.id}`;
             document.getElementById('form-method').value = 'PUT';
             document.getElementById('edit-id').value = user.id;
-            document.getElementById('submit-btn').innerText = 'Perbarui';
+            document.getElementById('submit-btn').innerText = ui.update;
             document.getElementById('submit-btn').disabled = false;
 
             document.getElementById('input-name').value = user.name;
@@ -232,7 +254,7 @@
         function closeUserModal() {
             document.getElementById('user-form-modal').classList.add('hidden');
             document.getElementById('submit-btn').disabled = false;
-            document.getElementById('submit-btn').innerText = 'Simpan';
+            document.getElementById('submit-btn').innerText = ui.save;
         }
 
         // ============================================
@@ -245,14 +267,14 @@
             document.getElementById('delete-form').action = actionUrl;
             document.getElementById('delete-modal').classList.remove('hidden');
             document.getElementById('delete-confirm-btn').disabled = false;
-            document.getElementById('delete-confirm-btn').innerText = 'Ya, Hapus';
+            document.getElementById('delete-confirm-btn').innerText = ui.delete;
         }
 
         function closeDeleteModal() {
             document.getElementById('delete-modal').classList.add('hidden');
             deleteId = null;
             document.getElementById('delete-confirm-btn').disabled = false;
-            document.getElementById('delete-confirm-btn').innerText = 'Ya, Hapus';
+            document.getElementById('delete-confirm-btn').innerText = ui.delete;
         }
 
         // ============================================
@@ -269,7 +291,7 @@
 
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
-            submitBtn.innerText = 'Menyimpan...';
+            submitBtn.innerText = ui.saving;
 
             document.querySelectorAll('.form-error').forEach(el => el.remove());
 
@@ -294,13 +316,13 @@
 
                     if (isEdit) {
                         updateTableRow(data.data);
-                        showFlashMessage('success', 'Data user berhasil diperbarui.');
+                        showFlashMessage('success', ui.saved);
                     } else {
                         addTableRow(data.data);
-                        showFlashMessage('success', 'User berhasil ditambahkan.');
+                        showFlashMessage('success', ui.created);
                     }
                 } else {
-                    showFlashMessage('error', data.message || 'Terjadi kesalahan.');
+                    showFlashMessage('error', data.message || ui.error);
                 }
             })
             .catch(error => {
@@ -317,15 +339,15 @@
                             input.parentNode.appendChild(errorMsg);
                         }
                     });
-                    showFlashMessage('error', 'Mohon periksa kembali form yang diisi.');
+                    showFlashMessage('error', ui.checkForm);
                 } else if (error.data && error.data.message) {
                     showFlashMessage('error', error.data.message);
                 } else {
-                    showFlashMessage('error', 'Terjadi kesalahan pada server. Silahkan coba lagi.');
+                    showFlashMessage('error', ui.serverError);
                 }
 
                 submitBtn.disabled = false;
-                submitBtn.innerText = isEdit ? 'Perbarui' : 'Simpan';
+                submitBtn.innerText = isEdit ? ui.update : ui.save;
             });
         });
 
@@ -341,7 +363,7 @@
 
             const deleteBtn = document.getElementById('delete-confirm-btn');
             deleteBtn.disabled = true;
-            deleteBtn.innerText = 'Menghapus...';
+            deleteBtn.innerText = ui.deleting;
 
             fetch(url, {
                 method: 'POST',
@@ -362,9 +384,9 @@
                 if (data.success) {
                     closeDeleteModal();
                     removeTableRow(data.id);
-                    showFlashMessage('success', 'User berhasil dihapus.');
+                    showFlashMessage('success', ui.deleted);
                 } else {
-                    showFlashMessage('error', data.message || 'Terjadi kesalahan.');
+                    showFlashMessage('error', data.message || ui.error);
                 }
             })
             .catch(error => {
@@ -372,11 +394,11 @@
                 if (error.data && error.data.message) {
                     showFlashMessage('error', error.data.message);
                 } else {
-                    showFlashMessage('error', 'Terjadi kesalahan pada server. Silahkan coba lagi.');
+                    showFlashMessage('error', ui.serverError);
                 }
 
                 deleteBtn.disabled = false;
-                deleteBtn.innerText = 'Ya, Hapus';
+                deleteBtn.innerText = ui.delete;
             });
         });
 
@@ -415,18 +437,18 @@
                 </td>
                 <td class="text-slate-300">${data.username}</td>
                 <td>
-                    <span class="${badgeClass}">${data.role}</span>
+                    <span class="${badgeClass}">${ui[data.role] || data.role}</span>
                 </td>
                 <td class="text-right">
                     <div class="users-actions">
                         <a href="/users/${data.id}" class="btn-secondary text-xs px-3 py-1.5">
-                            Detail
+                            ${ui.detail}
                         </a>
                         <button type="button" onclick="openEditModal(${JSON.stringify(data).replace(/"/g, '&quot;')})" class="btn-secondary text-xs px-3 py-1.5">
-                            Edit
+                            ${ui.editAction}
                         </button>
                         <button type="button" onclick="openDeleteModal('/users/${data.id}', ${data.id})" class="btn-danger">
-                            Hapus
+                            ${ui.delete}
                         </button>
                     </div>
                 </td>
@@ -458,17 +480,17 @@
                     </div>
                 `;
                 cells[1].textContent = data.username;
-                cells[2].innerHTML = `<span class="${badgeClass}">${data.role}</span>`;
+                cells[2].innerHTML = `<span class="${badgeClass}">${ui[data.role] || data.role}</span>`;
                 cells[3].innerHTML = `
                     <div class="users-actions">
                         <a href="/users/${data.id}" class="btn-secondary text-xs px-3 py-1.5">
-                            Detail
+                            ${ui.detail}
                         </a>
                         <button type="button" onclick="openEditModal(${JSON.stringify(data).replace(/"/g, '&quot;')})" class="btn-secondary text-xs px-3 py-1.5">
-                            Edit
+                            ${ui.editAction}
                         </button>
                         <button type="button" onclick="openDeleteModal('/users/${data.id}', ${data.id})" class="btn-danger">
-                            Hapus
+                            ${ui.delete}
                         </button>
                     </div>
                 `;
@@ -486,7 +508,7 @@
                     tbody.innerHTML = `
                         <tr id="users-empty-row">
                             <td colspan="4" class="users-empty">
-                                Belum ada data user. Klik "Tambah User Baru" untuk menambahkan.
+                                {{ __('ui.users.empty') }}
                             </td>
                         </tr>
                     `;

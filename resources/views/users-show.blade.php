@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail User - Snake Encyclopedia</title>
+    <title>{{ __('ui.users.detail_title') }} - {{ __('ui.site.name') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,9 +17,9 @@
             <!-- Title & Back Button -->
             <div class="flex items-center gap-4">
                 <a href="{{ route('users.index') }}" class="users-back">
-                    ← Kembali ke Daftar User
+                    ← {{ __('ui.users.back_to_users') }}
                 </a>
-                <h2 class="users-title">Detail Pengguna</h2>
+                <h2 class="users-title">{{ __('ui.users.detail_title') }}</h2>
             </div>
             <!-- Flash Notification -->
             @if(session('success'))
@@ -49,21 +49,21 @@
                     <div class="users-detail-grid">
                         <div class="space-y-4">
                             <div class="users-detail-item">
-                                <span class="users-detail-label">Nama Lengkap</span>
+                                <span class="users-detail-label">{{ __('ui.users.full_name') }}</span>
                                 <p class="users-detail-value">{{ $user->name }}</p>
                             </div>
                             <div class="users-detail-item">
-                                <span class="users-detail-label">Username</span>
+                                <span class="users-detail-label">{{ __('ui.users.username') }}</span>
                                 <p class="users-detail-value">{{ $user->username }}</p>
                             </div>
                         </div>
                         <div class="space-y-4">
                             <div class="users-detail-item">
-                                <span class="users-detail-label">Email</span>
+                                <span class="users-detail-label">{{ __('ui.users.email') }}</span>
                                 <p class="users-detail-value">{{ $user->email }}</p>
                             </div>
                             <div class="users-detail-item">
-                                <span class="users-detail-label">Role</span>
+                                <span class="users-detail-label">{{ __('ui.users.role') }}</span>
                                 <p class="users-detail-value">
                                     @php
                                         $badgeClass = 'users-badge';
@@ -76,14 +76,14 @@
                                         }
                                     @endphp
                                     <span class="{{ $badgeClass }}">
-                                        {{ $user->role ?? 'Contributor' }}
+                                        {{ __('ui.users.'.$user->role) }}
                                     </span>
                                 </p>
                             </div>
                         </div>
                     </div>
                     <div class="users-detail-item mt-4">
-                        <span class="users-detail-label">Bergabung Sejak</span>
+                        <span class="users-detail-label">{{ __('ui.users.joined') }}</span>
                         <p class="users-detail-value">
                             @if($user->created_at)
                                 @if($user->created_at instanceof \Carbon\Carbon)
@@ -99,7 +99,7 @@
                     <!-- Tombol Kembali -->
                     <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-800">
                         <a href="{{ route('users.index') }}" class="btn-primary flex-1 text-center">
-                            ← Kembali ke Daftar
+                            ← {{ __('ui.users.back_to_users') }}
                         </a>
                     </div>
                 </div>

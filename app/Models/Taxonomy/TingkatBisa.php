@@ -2,10 +2,10 @@
 
 namespace App\Models\Taxonomy;
 
+use App\Models\Education\PenangananGigitan;
 use App\Models\Management\Ular;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class TingkatBisa extends Model
 {
@@ -24,8 +24,8 @@ class TingkatBisa extends Model
         return $this->hasMany(Ular::class, 'tingkat_bisa_id');
     }
 
-    public function penangananGigitan(): HasOne
+    public function penangananGigitans(): HasMany
     {
-        return $this->hasOne(PenangananGigitan::class, 'tingkat_bisa_id');
+        return $this->hasMany(PenangananGigitan::class, 'tingkat_bisa_id');
     }
 }

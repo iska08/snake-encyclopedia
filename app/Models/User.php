@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Management\Ular;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
+    use HasFactory;
     use Notifiable;
 
     public $timestamps = false; // Menggunakan custom created_at tanpa updated_at
@@ -15,18 +19,27 @@ class User extends Authenticatable
         'name',
         'username',
         'email',
-        'password',
+        'password_hash',
         'role',
     ];
 
     protected $hidden = [
-        'password',
+        'password_hash',
     ];
 
-    // Memberitahu Laravel untuk memakai password untuk autentikasi
-    public function getAuthPassword()
+    public function getAuthPasswordName(): string
     {
-        return $this->password;
+        return 'password_hash';
+    }
+
+    public function getAuthPassword(): string
+    {
+        return $this->password_hash;
+    }
+
+    public function ulars(): HasMany
+    {
+        return $this->hasMany(Ular::class, 'author_id');
     }
 
     // Helper pengecekan role

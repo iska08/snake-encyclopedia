@@ -7,7 +7,12 @@ use App\Models\Rescue\UlarAlatRescue;
 use App\Models\Taxonomy\CaraBerkembangBiak;
 use App\Models\Taxonomy\Taksonomi;
 use App\Models\Taxonomy\TingkatBisa;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Ular extends Model
 {
@@ -25,38 +30,43 @@ class Ular extends Model
         'deskripsi_umum',
     ];
 
-    public function taksonomi()
+    public function taksonomi(): BelongsTo
     {
         return $this->belongsTo(Taksonomi::class, 'taksonomi_id');
     }
 
-    public function tingkatBisa()
+    public function tingkatBisa(): BelongsTo
     {
         return $this->belongsTo(TingkatBisa::class, 'tingkat_bisa_id');
     }
 
-    public function caraBerkembangBiak()
+    public function caraBerkembangBiak(): BelongsTo
     {
         return $this->belongsTo(CaraBerkembangBiak::class, 'reproduksi_id');
     }
 
-    public function ciriFisik()
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'author_id');
+    }
+
+    public function ciriFisik(): HasOne
     {
         return $this->hasOne(CiriFisik::class, 'ular_id');
     }
 
-    public function habitat()
+    public function habitat(): HasOne
     {
         return $this->hasOne(Habitat::class, 'ular_id');
     }
 
-    public function galeris()
+    public function galeris(): HasMany
     {
         return $this->hasMany(Galeri::class, 'ular_id');
     }
 
-    public function alatRescues()
+    public function alatRescues(): BelongsToMany
     {
-        return $this->belongsToMany(AlatRescue::class, 'ular_alat_rescue', 'ular_id', 'alat_id')->using(UlarAlatRescue::class);
+        return $this->belongsToMany(AlatRescue::class, 'ular_alat_rescues', 'ular_id', 'alat_id')->using(UlarAlatRescue::class);
     }
 }

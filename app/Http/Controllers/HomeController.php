@@ -23,7 +23,7 @@ class HomeController extends Controller
         $habitatCount = Habitat::count();
 
         // Mengambil daftar ular beserta relasinya untuk marquee / featured list
-        $featuredSnakes = Ular::with(['taksonomi', 'tingkatBisa'])
+        $featuredSnakes = Ular::with(['taksonomi', 'tingkatBisa', 'galeris'])
             ->latest()
             ->take(6)
             ->get();

@@ -39,7 +39,7 @@ class UserSeeder extends Seeder
                 [
                     'name' => $user['name'],
                     'username' => $user['username'],
-                    'password' => $defaultPassword,
+                    'password_hash' => $defaultPassword,
                     'role' => $user['role'],
                 ]
             );

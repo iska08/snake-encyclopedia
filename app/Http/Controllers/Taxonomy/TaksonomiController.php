@@ -45,18 +45,18 @@ class TaksonomiController extends Controller
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'Data Taksonomi berhasil ditambahkan.',
+                    'message' => __('ui.taxonomy.created'),
                     'data' => $taksonomi,
                 ]);
             }
 
             return redirect()->route('taxonomy.taksonomi.index')
-                ->with('success', 'Data Taksonomi berhasil ditambahkan.');
+                ->with('success', __('ui.taxonomy.created'));
         } catch (ValidationException $e) {
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Validasi gagal.',
+                    'message' => __('ui.flash.validation_error'),
                     'errors' => $e->errors(),
                 ], 422);
             }
@@ -107,18 +107,18 @@ class TaksonomiController extends Controller
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'Data Taksonomi berhasil diperbarui.',
+                    'message' => __('ui.taxonomy.saved'),
                     'data' => $taksonomi,
                 ]);
             }
 
             return redirect()->route('taxonomy.taksonomi.index')
-                ->with('success', 'Data Taksonomi berhasil diperbarui.');
+                ->with('success', __('ui.taxonomy.saved'));
         } catch (ValidationException $e) {
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Validasi gagal.',
+                    'message' => __('ui.flash.validation_error'),
                     'errors' => $e->errors(),
                 ], 422);
             }
@@ -144,12 +144,12 @@ class TaksonomiController extends Controller
                 if ($request->ajax() || $request->wantsJson()) {
                     return response()->json([
                         'success' => false,
-                        'message' => 'Taksonomi tidak dapat dihapus karena masih memiliki data ular terkait.',
+                        'message' => __('ui.taxonomy.in_use'),
                     ], 422);
                 }
 
                 return redirect()->route('taxonomy.taksonomi.index')
-                    ->with('error', 'Taksonomi tidak dapat dihapus karena masih memiliki data ular terkait.');
+                    ->with('error', __('ui.taxonomy.in_use'));
             }
 
             $id = $taksonomi->id;
@@ -160,13 +160,13 @@ class TaksonomiController extends Controller
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'Data Taksonomi berhasil dihapus.',
+                    'message' => __('ui.taxonomy.deleted'),
                     'id' => $id,
                 ]);
             }
 
             return redirect()->route('taxonomy.taksonomi.index')
-                ->with('success', 'Data Taksonomi berhasil dihapus.');
+                ->with('success', __('ui.taxonomy.deleted'));
         } catch (\Exception $e) {
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([

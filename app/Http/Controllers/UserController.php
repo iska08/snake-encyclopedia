@@ -36,30 +36,31 @@ class UserController extends Controller
         try {
             $validated = $request->validate([
                 'name' => 'required|string|max:255',
-                'username' => 'required|string|max:255|unique:users',
-                'email' => 'required|string|email|max:255|unique:users',
+                'username' => 'required|string|max:50|unique:users',
+                'email' => 'required|string|email|max:100|unique:users',
                 'role' => 'required|in:admin,editor,contributor',
                 'password' => 'required|string|min:8',
             ]);
 
-            $validated['password'] = Hash::make($validated['password']);
+            $validated['password_hash'] = Hash::make($validated['password']);
+            unset($validated['password']);
 
             $user = User::create($validated);
 
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'User berhasil ditambahkan.',
+                    'message' => __('ui.users.created'),
                     'data' => $user,
                 ]);
             }
 
-            return redirect()->route('users.index')->with('success', 'User berhasil ditambahkan.');
+            return redirect()->route('users.index')->with('success', __('ui.users.created'));
         } catch (ValidationException $e) {
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Validasi gagal.',
+                    'message' => __('ui.flash.validation_error'),
                     'errors' => $e->errors(),
                 ], 422);
             }
@@ -83,17 +84,16 @@ class UserController extends Controller
         try {
             $validated = $request->validate([
                 'name' => 'required|string|max:255',
-                'username' => 'required|string|max:255|unique:users,username,'.$user->id,
-                'email' => 'required|string|email|max:255|unique:users,email,'.$user->id,
+                'username' => 'required|string|max:50|unique:users,username,'.$user->id,
+                'email' => 'required|string|email|max:100|unique:users,email,'.$user->id,
                 'role' => 'required|in:admin,editor,contributor',
                 'password' => 'nullable|string|min:8',
             ]);
 
             if ($request->filled('password')) {
-                $validated['password'] = Hash::make($validated['password']);
-            } else {
-                unset($validated['password']);
+                $validated['password_hash'] = Hash::make($validated['password']);
             }
+            unset($validated['password']);
 
             $user->update($validated);
             $user->refresh();
@@ -101,17 +101,17 @@ class UserController extends Controller
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'Data user berhasil diperbarui.',
+                    'message' => __('ui.users.saved'),
                     'data' => $user,
                 ]);
             }
 
-            return redirect()->route('users.index')->with('success', 'Data user berhasil diperbarui.');
+            return redirect()->route('users.index')->with('success', __('ui.users.saved'));
         } catch (ValidationException $e) {
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Validasi gagal.',
+                    'message' => __('ui.flash.validation_error'),
                     'errors' => $e->errors(),
                 ], 422);
             }
@@ -137,11 +137,11 @@ class UserController extends Controller
                 if ($request->ajax() || $request->wantsJson()) {
                     return response()->json([
                         'success' => false,
-                        'message' => 'Anda tidak dapat menghapus akun sendiri.',
+                        'message' => __('ui.users.self_delete_error'),
                     ], 422);
                 }
 
-                return redirect()->route('users.index')->with('error', 'Anda tidak dapat menghapus akun sendiri.');
+                return redirect()->route('users.index')->with('error', __('ui.users.self_delete_error'));
             }
 
             $id = $user->id;
@@ -150,12 +150,12 @@ class UserController extends Controller
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => true,
-                    'message' => 'User berhasil dihapus.',
+                    'message' => __('ui.users.deleted'),
                     'id' => $id,
                 ]);
             }
 
-            return redirect()->route('users.index')->with('success', 'User berhasil dihapus.');
+            return redirect()->route('users.index')->with('success', __('ui.users.deleted'));
         } catch (\Exception $e) {
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
