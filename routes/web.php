@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 // Public Route
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/ensiklopedia', [EncyclopediaController::class, 'index'])->name('encyclopedia.index');
-Route::get('/ensiklopedia/{ular}', [EncyclopediaController::class, 'show'])->name('encyclopedia.show');
+Route::get('/ensiklopedia/{ular:slug}', [EncyclopediaController::class, 'show'])->name('encyclopedia.show');
 Route::post('/language', [LanguageController::class, 'update'])->name('language.update');
 
 // Guest Only Route

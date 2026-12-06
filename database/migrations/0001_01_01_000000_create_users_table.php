@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('username', 50)->unique();
             $table->string('email', 100)->unique();
-            $table->string('password', 255);
+            $table->string('password_hash', 255);
             $table->enum('role', ['admin', 'editor', 'contributor'])->default('contributor');
             $table->timestamp('created_at')->useCurrent();
         });

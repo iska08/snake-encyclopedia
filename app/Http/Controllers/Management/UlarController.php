@@ -121,11 +121,11 @@ class UlarController extends Controller
      */
     public function destroy(Ular $ular): RedirectResponse
     {
-        $id = $ular->id;
+        $slug = $ular->slug;
         $ular->delete();
 
         // Menyiarkan event real-time penghapusan data
-        event(new DataUpdatedEvent('ular', 'deleted', ['id' => $id]));
+        event(new DataUpdatedEvent('ular', 'deleted', ['slug' => $slug]));
 
         return redirect()->route('management.ular.index')
             ->with('success', __('ui.snake.deleted'));

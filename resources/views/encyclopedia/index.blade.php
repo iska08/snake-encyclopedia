@@ -33,7 +33,7 @@
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($ulars as $ular)
                 <article class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/80 transition hover:border-emerald-700">
-                    <a href="{{ route('encyclopedia.show', $ular) }}" class="block">
+                    <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="block">
                         <div class="h-48 bg-emerald-950/40">
                             @if ($ular->galeris->isNotEmpty())
                                 <img src="{{ asset($ular->galeris->first()->url_gambar) }}" alt="{{ $ular->nama_lokal }}" class="h-full w-full object-cover">

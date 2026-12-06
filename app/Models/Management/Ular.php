@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
 
 class Ular extends Model
 {
@@ -29,6 +30,26 @@ class Ular extends Model
         'status_konservasi',
         'deskripsi_umum',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Ular $ular): void {
+            $baseSlug = Str::slug($ular->nama_ilmiah ?: $ular->nama_lokal);
+            $baseSlug = $baseSlug !== '' ? $baseSlug : 'ular';
+            $slug = $baseSlug;
+
+            while (static::query()->where('slug', $slug)->exists()) {
+                $slug = $baseSlug.'-'.Str::lower(Str::random(8));
+            }
+
+            $ular->slug = $slug;
+        });
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 
     public function taksonomi(): BelongsTo
     {

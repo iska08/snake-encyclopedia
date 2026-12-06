@@ -88,7 +88,11 @@ class ApplicationLanguageTest extends TestCase
         $this->get(route('management.ular.show', $snake))
             ->assertOk()
             ->assertSeeText('Species Details')
-            ->assertSeeText('Kobra Jawa');
+            ->assertSeeText('Kobra Jawa')
+            ->assertSee(route('management.ular.show', $snake));
+
+        $this->get('/management/ular/'.$snake->getKey())
+            ->assertNotFound();
 
         $this->get(route('management.ular.edit', $snake))
             ->assertOk()

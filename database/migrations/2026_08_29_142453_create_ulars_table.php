@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('author_id');
             $table->string('nama_lokal', 100);
             $table->string('nama_ilmiah', 100)->unique();
+            $table->string('slug')->unique();
             $table->string('nama_inggris', 100)->nullable();
             $table->enum('status_konservasi', ['LC', 'NT', 'VU', 'EN', 'CR', 'EW', 'EX'])->nullable();
             $table->longText('deskripsi_umum')->nullable();

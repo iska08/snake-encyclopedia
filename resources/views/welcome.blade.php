@@ -53,7 +53,7 @@
     </div>
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @forelse ($featuredSnakes as $ular)
-            <a href="{{ route('encyclopedia.show', $ular) }}" class="snake-card block overflow-hidden p-4 transition hover:-translate-y-1">
+            <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="snake-card block overflow-hidden p-4 transition hover:-translate-y-1">
                 <div class="mb-3 h-40 overflow-hidden rounded-lg bg-emerald-950/40">
                     @if ($ular->galeris->isNotEmpty())
                         <img src="{{ asset($ular->galeris->first()->url_gambar) }}" alt="{{ $ular->nama_lokal }}" class="h-full w-full object-cover">

@@ -58,9 +58,9 @@ class PublicEncyclopediaTest extends TestCase
             ->assertOk()
             ->assertSeeText('Ensiklopedia Ular')
             ->assertSeeText('Kobra Jawa')
-            ->assertSee(route('encyclopedia.show', $snake));
+            ->assertSee(route('encyclopedia.show', ['ular' => $snake->slug]));
 
-        $this->get(route('encyclopedia.show', $snake))
+        $this->get(route('encyclopedia.show', ['ular' => $snake->slug]))
             ->assertOk()
             ->assertSeeText('Kobra Jawa')
             ->assertSeeText('Naja sputatrix')
@@ -70,6 +70,9 @@ class PublicEncyclopediaTest extends TestCase
             ->assertSeeText('Cokelat')
             ->assertSeeText('Jawa dan Nusa Tenggara')
             ->assertSeeText('Mamalia kecil');
+
+        $this->get('/ensiklopedia/'.$snake->getKey())
+            ->assertNotFound();
 
         $this->get(route('management.ular.show', $snake))
             ->assertRedirectToRoute('login');
@@ -90,7 +93,7 @@ class PublicEncyclopediaTest extends TestCase
             'tipe_reproduksi' => 'Ovipar',
         ]);
 
-        Ular::create([
+        $snake = Ular::create([
             'taksonomi_id' => $taxonomy->id,
             'tingkat_bisa_id' => $venomLevel->id,
             'reproduksi_id' => $reproduction->id,
@@ -98,14 +101,16 @@ class PublicEncyclopediaTest extends TestCase
             'nama_lokal' => 'Kobra Jawa',
             'nama_ilmiah' => 'Naja sputatrix',
         ]);
-        Ular::create([
+        $anotherSnake = Ular::create([
             'taksonomi_id' => $taxonomy->id,
             'tingkat_bisa_id' => $venomLevel->id,
             'reproduksi_id' => $reproduction->id,
             'author_id' => $author->id,
             'nama_lokal' => 'Ular lain',
-            'nama_ilmiah' => 'Other snake',
+            'nama_ilmiah' => 'Naja-sputatrix',
         ]);
+
+        $this->assertNotSame($snake->slug, $anotherSnake->slug);
 
         $this->get(route('encyclopedia.index', ['q' => 'Kobra']))
             ->assertOk()
