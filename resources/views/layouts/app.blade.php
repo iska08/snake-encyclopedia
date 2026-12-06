@@ -11,32 +11,37 @@
     <!-- Vite Assets (Cache Busting Integrated) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="glass-body min-h-screen flex flex-col">
+    @include('layouts.nature-atmosphere')
     <!-- Header Navigation -->
-    <header class="py-6 px-8 border-b border-emerald-900/30 backdrop-blur-md sticky top-0 z-50 bg-[#0f1412]/80">
-        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <span class="text-2xl">🐍</span>
-                <span class="text-xl font-bold tracking-wider text-emerald-400">SERPENTIA</span>
-            </div>
-            <nav class="flex gap-6 text-sm font-semibold text-gray-400">
-                <a href="{{ route('home') }}" class="hover:text-emerald-400 transition">{{ __('ui.navigation.home') }}</a>
-                <a href="{{ route('encyclopedia.index') }}" class="hover:text-emerald-400 transition">{{ __('ui.navigation.encyclopedia') }}</a>
-                <a href="#habitats" class="hover:text-emerald-400 transition">{{ __('ui.navigation.habitats') }}</a>
-                <a href="{{ route('login') }}" class="hover:text-emerald-400 transition">{{ __('ui.navigation.login') }}</a>
+    <header class="glass-header px-5 py-4 sm:px-8">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+            <a href="{{ route('home') }}" class="group flex items-center gap-3">
+                <span class="glass-brand-mark text-xl transition-transform group-hover:rotate-6">🐍</span>
+                <span class="text-lg font-extrabold tracking-[0.12em] text-emerald-300 sm:text-xl">SERPENTIA</span>
+            </a>
+            <nav class="flex flex-wrap items-center justify-center gap-1 text-xs font-semibold sm:text-sm">
+                <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif class="glass-nav-link">{{ __('ui.navigation.home') }}</a>
+                <a href="{{ route('encyclopedia.index') }}" @if (request()->routeIs('encyclopedia.*')) aria-current="page" @endif class="glass-nav-link">{{ __('ui.navigation.encyclopedia') }}</a>
+                <a href="{{ route('home') }}#habitats" class="glass-nav-link">{{ __('ui.navigation.habitats') }}</a>
+                <a href="{{ route('login') }}" class="glass-nav-link">{{ __('ui.navigation.login') }}</a>
             </nav>
-            @include('layouts.language-switcher')
+            <div class="glass-language-control rounded-xl p-1">
+                @include('layouts.language-switcher')
+            </div>
         </div>
     </header>
-    <div class="mx-auto mt-4 flex w-full max-w-7xl flex-col gap-1 px-4 text-center text-xs text-emerald-200/80">
+    <div class="glass-notice relative z-10 mx-auto mt-4 flex w-fit max-w-7xl flex-col gap-1 px-5 py-2.5 text-center text-[11px] text-emerald-100/80 sm:text-xs">
         <p>{{ __('ui.site.scope') }}</p>
         <p class="text-amber-300/80">{{ __('ui.site.noncommercial') }}</p>
     </div>
     <!-- Main Content -->
-    <main class="flex-grow py-10 px-4 max-w-7xl mx-auto w-full">
+    <main class="relative z-10 mx-auto w-full max-w-7xl flex-grow px-4 py-10 sm:px-6">
         @yield('content')
     </main>
-    @include('layouts.footer')
+    <div class="glass-footer">
+        @include('layouts.footer')
+    </div>
     @stack('scripts')
 </body>
 </html>

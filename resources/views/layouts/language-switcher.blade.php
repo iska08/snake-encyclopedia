@@ -1,4 +1,4 @@
-<div class="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 p-1 text-xs" aria-label="{{ __('ui.language.label') }}">
+<div class="flex items-center gap-1 text-xs" aria-label="{{ __('ui.language.label') }}">
     @foreach (['id' => 'ID', 'en' => 'EN'] as $locale => $label)
         <form action="{{ route('language.update') }}" method="POST">
             @csrf

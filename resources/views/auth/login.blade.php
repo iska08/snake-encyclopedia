@@ -11,8 +11,9 @@
     <!-- Vite Assets Entrypoint -->
     @vite(['resources/css/login.css', 'resources/js/app.js'])
 </head>
-<body class="bg-auth-gradient text-slate-100 min-h-screen flex items-center justify-center p-4 relative overflow-hidden font-['Plus_Jakarta_Sans']">
-    <div class="absolute top-4 right-4 z-20">
+<body class="glass-body bg-auth-gradient text-slate-100 min-h-screen flex items-center justify-center p-4 relative overflow-hidden font-['Plus_Jakarta_Sans']">
+    @include('layouts.nature-atmosphere')
+    <div class="glass-language-control absolute top-4 right-4 z-20 rounded-xl p-1">
         @include('layouts.language-switcher')
     </div>
     <!-- Background Glow Elements -->
@@ -28,7 +29,7 @@
             <p class="text-slate-400 text-sm mt-1">{{ __('ui.login.description') }}</p>
         </div>
         <!-- Form Card -->
-        <div class="bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="auth-glass-card rounded-2xl border p-6 sm:p-8">
             @if (session('status'))
                 <div class="mb-5 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
                     {{ session('status') }}
@@ -76,7 +77,7 @@
                 <div class="pt-2">
                     <button 
                         type="submit" 
-                        class="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-sm transition-all duration-200 shadow-lg shadow-emerald-950/50 hover:shadow-emerald-600/20 active:scale-[0.99] flex items-center justify-center gap-2"
+                        class="glass-button w-full py-3.5 text-sm"
                     >
                         <span>{{ __('ui.login.submit') }}</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

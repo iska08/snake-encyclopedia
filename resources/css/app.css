@@ -1,14 +1,11 @@
 @import "tailwindcss";
+@import "./components/glass.css";
 
 /* Jika sistem Anda menggunakan Tailwind v3, gunakan sintaks berikut sebagai alternatif:
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 */
-
-/* ==========================================================================
-   DAZZLE NATURE & SNAKE THEME STYLES
-   ========================================================================== */
 
 :root {
     --bg-dark: #0f1412;
@@ -37,52 +34,6 @@ body {
     background: linear-gradient(135deg, #ffffff 0%, #a7f3d0 100%);
     background-clip: text;
     -webkit-text-fill-color: transparent;
-}
-
-/* Glass & Scale Texture Card */
-.snake-card {
-    background: rgba(22, 29, 26, 0.75);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(16, 185, 129, 0.15);
-    border-radius: 16px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.snake-card:hover {
-    border-color: rgba(16, 185, 129, 0.5);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.2);
-}
-
-/* Auto Horizontal Scroll (Infinite Marquee) */
-.marquee-container {
-    display: flex;
-    overflow: hidden;
-    user-select: none;
-    gap: 1.5rem;
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-}
-
-.marquee-content {
-    flex-shrink: 0;
-    display: flex;
-    justify-content: space-around;
-    min-width: 100%;
-    gap: 1.5rem;
-    animation: scroll-left 30s linear infinite;
-}
-
-.marquee-container:hover .marquee-content {
-    animation-play-state: paused;
-}
-
-@keyframes scroll-left {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(calc(-100% - 1.5rem));
-    }
 }
 
 /* Badge Venomous / Non-Venomous */

@@ -11,17 +11,19 @@
     <!-- Vite Assets -->
     @vite(['resources/css/dashboard.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex font-['Plus_Jakarta_Sans']">
+<body class="glass-body bg-slate-950 text-slate-100 min-h-screen flex font-['Plus_Jakarta_Sans']">
+    @include('layouts.nature-atmosphere')
     <!-- Include Sidebar -->
-    @include('layouts.sidebar')
+    <div class="relative z-10 flex min-h-screen">
+        @include('layouts.sidebar')
     <!-- Main Container -->
-    <main class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto">
+    <main class="relative z-10 flex min-w-0 flex-1 flex-col overflow-y-auto">
         <!-- Include Header -->
         @include('layouts.header')
         <!-- Dashboard Body Content -->
         <div class="p-6 md:p-8 space-y-8 flex-1">
             <!-- Welcome Banner -->
-            <div class="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/20 relative overflow-hidden">
+            <div class="glass-panel relative overflow-hidden p-6 md:p-8">
                 <div class="relative z-10">
                     <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-3">
                         {{ __('ui.dashboard.panel') }}
@@ -36,7 +38,7 @@
             </div>
             <!-- Quick Summary / Navigasi Pintas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/30 transition-all group">
+                <div class="glass-card group p-6">
                     <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         🐍
                     </div>
@@ -48,7 +50,7 @@
                         {{ __('ui.dashboard.open_snakes') }} →
                     </a>
                 </div>
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-teal-500/30 transition-all group">
+                <div class="glass-card group p-6">
                     <div class="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         🏷️
                     </div>
@@ -60,7 +62,7 @@
                         {{ __('ui.dashboard.open_taxonomy') }} →
                     </a>
                 </div>
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-amber-500/30 transition-all group">
+                <div class="glass-card group p-6">
                     <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                         🏥
                     </div>
@@ -79,5 +81,6 @@
     </main>
     <!-- Include Toggle Modal Logout -->
     @include('layouts.modal-logout')
+    </div>
 </body>
 </html>

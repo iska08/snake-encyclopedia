@@ -1,22 +1,23 @@
 @extends('layouts.app')
 @section('content')
 <!-- 1. Dazzle Hero Section -->
-<section class="text-center py-12 mb-12">
-    <span class="text-xs font-bold uppercase tracking-widest text-emerald-500 bg-emerald-950/60 px-4 py-1.5 rounded-full border border-emerald-800/40">
+<section class="glass-hero mb-10 px-5 py-12 text-center sm:px-10 sm:py-16">
+    <span class="inline-flex items-center gap-2 rounded-full border border-emerald-300/15 bg-emerald-950/35 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-200 sm:text-xs">
         {{ __('ui.home.tagline') }}
     </span>
-    <h1 class="dazzle-title text-5xl md:text-6xl mt-4 mb-4">
+    <h1 class="dazzle-title mt-5 text-4xl sm:text-5xl md:text-6xl">
         {{ __('ui.home.title') }}
     </h1>
-    <p class="text-gray-400 max-w-2xl mx-auto text-base">
+    <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base">
         {{ __('ui.home.description') }}
     </p>
-    <a href="{{ route('encyclopedia.index') }}" class="mt-6 inline-flex rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500">
+    <a href="{{ route('encyclopedia.index') }}" class="glass-button mt-7">
         {{ __('ui.home.browse_species') }}
+        <span aria-hidden="true">→</span>
     </a>
 </section>
 <!-- 2. Ringkasan Beberapa Tabel (Summary Cards) -->
-<section id="habitats" class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+<section id="habitats" class="grid scroll-mt-28 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <div class="snake-card p-6">
         <div class="text-gray-400 text-xs font-bold tracking-wider uppercase mb-1">{{ __('ui.home.total_species') }}</div>
         <div class="text-3xl font-extrabold text-white">{{ $totalSpecies ?? 128 }}</div>

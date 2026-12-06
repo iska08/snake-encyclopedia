@@ -9,9 +9,9 @@
         ← {{ __('ui.snake.back_to_catalog') }}
     </a>
 
-    <section class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80">
+    <section class="glass-panel overflow-hidden">
         @if ($ular->galeris->isNotEmpty())
-            <div class="grid gap-3 bg-slate-950 p-3 sm:grid-cols-2">
+            <div class="grid gap-3 bg-black/20 p-3 sm:grid-cols-2">
                 @foreach ($ular->galeris as $image)
                     <figure>
                         <img src="{{ asset($image->url_gambar) }}" alt="{{ $image->caption ?? $ular->nama_lokal }}" class="h-64 w-full rounded-lg object-cover">
@@ -76,7 +76,7 @@
     </section>
 
     @if ($ular->ciriFisik)
-        <section class="rounded-xl border border-slate-800 bg-slate-900/80 p-6 md:p-8">
+        <section class="glass-panel p-6 md:p-8">
             <h2 class="text-xl font-bold text-white">{{ __('ui.snake.physical_traits') }}</h2>
             <dl class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
@@ -114,7 +114,7 @@
     @endif
 
     @if ($ular->habitat)
-        <section class="rounded-xl border border-slate-800 bg-slate-900/80 p-6 md:p-8">
+        <section class="glass-panel p-6 md:p-8">
             <h2 class="text-xl font-bold text-white">{{ __('ui.snake.habitat') }}</h2>
             <dl class="mt-5 grid gap-5 sm:grid-cols-2">
                 <div>
