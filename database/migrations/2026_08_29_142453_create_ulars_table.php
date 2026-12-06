@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('nama_inggris', 100)->nullable();
             $table->enum('status_konservasi', ['LC', 'NT', 'VU', 'EN', 'CR', 'EW', 'EX'])->nullable();
             $table->longText('deskripsi_umum')->nullable();
+            $table->longText('deskripsi_umum_en')->nullable();
             $table->timestamps();
 
             $table->foreign('taksonomi_id')->references('id')->on('taksonomis')->onDelete('cascade');

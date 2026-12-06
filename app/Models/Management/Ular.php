@@ -2,6 +2,7 @@
 
 namespace App\Models\Management;
 
+use App\Models\Concerns\HasLocalizedContent;
 use App\Models\Rescue\AlatRescue;
 use App\Models\Rescue\UlarAlatRescue;
 use App\Models\Taxonomy\CaraBerkembangBiak;
@@ -17,6 +18,8 @@ use Illuminate\Support\Str;
 
 class Ular extends Model
 {
+    use HasLocalizedContent;
+
     protected $table = 'ulars';
 
     protected $fillable = [
@@ -29,7 +32,15 @@ class Ular extends Model
         'nama_inggris',
         'status_konservasi',
         'deskripsi_umum',
+        'deskripsi_umum_en',
     ];
+
+    public function getDisplayNameAttribute(): string
+    {
+        return app()->isLocale('en')
+            ? ($this->nama_inggris ?: $this->nama_ilmiah)
+            : $this->nama_lokal;
+    }
 
     protected static function booted(): void
     {

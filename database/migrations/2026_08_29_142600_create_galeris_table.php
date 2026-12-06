@@ -13,6 +13,7 @@ return new class extends Migration
             $table->unsignedBigInteger('ular_id');
             $table->string('url_gambar', 255);
             $table->string('caption', 255)->nullable();
+            $table->string('caption_en', 255)->nullable();
             $table->string('fotografer', 100)->nullable();
             $table->boolean('is_thumbnail')->default(false);
 

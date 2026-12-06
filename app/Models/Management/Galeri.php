@@ -2,11 +2,14 @@
 
 namespace App\Models\Management;
 
+use App\Models\Concerns\HasLocalizedContent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Galeri extends Model
 {
+    use HasLocalizedContent;
+
     protected $table = 'galeris';
 
     public $timestamps = false;
@@ -15,6 +18,7 @@ class Galeri extends Model
         'ular_id',
         'url_gambar',
         'caption',
+        'caption_en',
         'fotografer',
         'is_thumbnail',
     ];

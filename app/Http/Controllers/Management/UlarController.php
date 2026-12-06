@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Management;
 
 use App\Events\DataUpdatedEvent;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Management\SaveUlarRequest;
 use App\Models\Management\Ular;
 use App\Models\Taxonomy\CaraBerkembangBiak;
 use App\Models\Taxonomy\Taksonomi;
 use App\Models\Taxonomy\TingkatBisa;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class UlarController extends Controller
@@ -41,24 +44,19 @@ class UlarController extends Controller
     /**
      * Menyimpan data ular baru yang dikirim dari form ke database.
      */
-    public function store(Request $request): RedirectResponse
+    public function store(SaveUlarRequest $request): RedirectResponse
     {
-        // Validasi masukan data dari pengguna
-        $validatedData = $request->validate([
-            'taksonomi_id' => 'required|exists:taksonomis,id',
-            'tingkat_bisa_id' => 'required|exists:tingkat_bisas,id',
-            'reproduksi_id' => 'required|exists:cara_berkembang_biaks,id',
-            'nama_lokal' => 'required|string|max:100',
-            'nama_ilmiah' => 'required|string|max:100',
-            'nama_inggris' => 'nullable|string|max:100',
-            'status_konservasi' => 'nullable|in:LC,NT,VU,EN,CR,EW,EX',
-            'deskripsi_umum' => 'nullable|string',
-        ]);
+        $validatedData = $request->validated();
+        $ular = DB::transaction(function () use ($request, $validatedData): Ular {
+            $snakeAttributes = Arr::except($validatedData, ['ciri_fisik', 'habitat']);
+            $snakeAttributes['author_id'] = $request->user()->getAuthIdentifier();
+            $ular = Ular::create($snakeAttributes);
 
-        $validatedData['author_id'] = auth()->id();
+            $this->syncOptionalDetails($ular->ciriFisik(), $validatedData['ciri_fisik'] ?? []);
+            $this->syncOptionalDetails($ular->habitat(), $validatedData['habitat'] ?? []);
 
-        // Menyimpan data ke database
-        $ular = Ular::create($validatedData);
+            return $ular;
+        });
 
         // Menyiarkan (broadcast) event real-time bahwa ada data ular baru disimpan
         event(new DataUpdatedEvent('ular', 'created', $ular));
@@ -83,6 +81,7 @@ class UlarController extends Controller
      */
     public function edit(Ular $ular): View
     {
+        $ular->load(['ciriFisik', 'habitat', 'galeris']);
         $taksonomis = Taksonomi::all();
         $tingkatBisas = TingkatBisa::all();
         $reproduksis = CaraBerkembangBiak::all();
@@ -93,21 +92,16 @@ class UlarController extends Controller
     /**
      * Memperbarui data ular di database.
      */
-    public function update(Request $request, Ular $ular): RedirectResponse
+    public function update(SaveUlarRequest $request, Ular $ular): RedirectResponse
     {
-        $validatedData = $request->validate([
-            'taksonomi_id' => 'required|exists:taksonomis,id',
-            'tingkat_bisa_id' => 'required|exists:tingkat_bisas,id',
-            'reproduksi_id' => 'required|exists:cara_berkembang_biaks,id',
-            'nama_lokal' => 'required|string|max:100',
-            'nama_ilmiah' => 'required|string|max:100',
-            'nama_inggris' => 'nullable|string|max:100',
-            'status_konservasi' => 'nullable|in:LC,NT,VU,EN,CR,EW,EX',
-            'deskripsi_umum' => 'nullable|string',
-        ]);
+        $validatedData = $request->validated();
+        DB::transaction(function () use ($ular, $validatedData): void {
+            $ular->update(Arr::except($validatedData, ['ciri_fisik', 'habitat', 'galeris']));
 
-        // Melakukan pembaruan record
-        $ular->update($validatedData);
+            $this->syncOptionalDetails($ular->ciriFisik(), $validatedData['ciri_fisik'] ?? []);
+            $this->syncOptionalDetails($ular->habitat(), $validatedData['habitat'] ?? []);
+            $this->syncGalleryCaptions($ular, $validatedData['galeris'] ?? []);
+        });
 
         // Menyiarkan event real-time perbaikan data
         event(new DataUpdatedEvent('ular', 'updated', $ular));
@@ -129,5 +123,35 @@ class UlarController extends Controller
 
         return redirect()->route('management.ular.index')
             ->with('success', __('ui.snake.deleted'));
+    }
+
+    /**
+     * Create, update, or remove optional one-to-one species details.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function syncOptionalDetails(HasOne $relation, array $data): void
+    {
+        if (collect($data)->contains(fn (mixed $value): bool => $value !== null && $value !== '')) {
+            $relation->updateOrCreate([], $data);
+
+            return;
+        }
+
+        $relation->delete();
+    }
+
+    /**
+     * Update gallery captions through the current species relationship.
+     *
+     * @param  array<int, array{id: int|string, caption?: string|null, caption_en?: string|null}>  $captions
+     */
+    private function syncGalleryCaptions(Ular $ular, array $captions): void
+    {
+        foreach ($captions as $caption) {
+            $ular->galeris()
+                ->whereKey($caption['id'])
+                ->update(Arr::only($caption, ['caption', 'caption_en']));
+        }
     }
 }

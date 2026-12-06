@@ -36,7 +36,7 @@
                     <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="block">
                         <div class="relative h-48 bg-emerald-950/40">
                             @if ($ular->galeris->isNotEmpty())
-                                <img src="{{ asset($ular->galeris->first()->url_gambar) }}" alt="{{ $ular->nama_lokal }}" class="h-full w-full object-cover">
+                                <img src="{{ asset($ular->galeris->first()->url_gambar) }}" alt="{{ $ular->display_name }}" class="h-full w-full object-cover">
                             @else
                                 <div class="flex h-full items-center justify-center text-6xl" aria-hidden="true">🐍</div>
                             @endif
@@ -44,10 +44,9 @@
                         </div>
                         <div class="space-y-3 p-5">
                             <div>
-                                <h2 class="text-lg font-bold text-white">{{ $ular->nama_lokal }}</h2>
-                                <p class="text-sm italic text-gray-400">{{ $ular->nama_ilmiah }}</p>
-                                @if ($ular->nama_inggris)
-                                    <p class="text-xs text-gray-500">{{ $ular->nama_inggris }}</p>
+                                <h2 class="text-lg font-bold text-white">{{ $ular->display_name }}</h2>
+                                @if ($ular->display_name !== $ular->nama_ilmiah)
+                                    <p class="text-sm italic text-gray-400">{{ $ular->nama_ilmiah }}</p>
                                 @endif
                             </div>
                             <div class="flex flex-wrap gap-2 text-xs">
@@ -60,8 +59,8 @@
                                     <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-gray-200">{{ $ular->status_konservasi }}</span>
                                 @endif
                             </div>
-                            @if ($ular->deskripsi_umum)
-                                <p class="line-clamp-3 text-sm text-gray-400">{{ $ular->deskripsi_umum }}</p>
+                            @if ($ular->localizedContent('deskripsi_umum'))
+                                <p class="line-clamp-3 text-sm text-gray-400">{{ $ular->localizedContent('deskripsi_umum') }}</p>
                             @endif
                             <span class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-300">{{ __('ui.snake.view_details') }} <span aria-hidden="true">→</span></span>
                         </div>

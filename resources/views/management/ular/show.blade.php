@@ -13,11 +13,8 @@
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.detail_title') }}</p>
-                <p class="text-sm font-medium text-emerald-700">{{ $ular->nama_lokal }}</p>
+                <p class="text-sm font-medium text-emerald-700">{{ $ular->display_name }}</p>
                 <h1 class="mt-1 text-3xl font-bold text-gray-900">{{ $ular->nama_ilmiah }}</h1>
-                @if ($ular->nama_inggris)
-                    <p class="mt-1 text-sm text-gray-500">{{ $ular->nama_inggris }}</p>
-                @endif
             </div>
             @if (auth()->user()->hasRole(['admin', 'editor']))
                 <a href="{{ route('management.ular.edit', $ular) }}" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
@@ -31,7 +28,7 @@
                 <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.venom_level') }}</h2>
                 <p class="mt-1 font-medium text-gray-900">{{ $ular->tingkatBisa?->kategori ? __('ui.venom.'.strtolower(str_replace(' ', '_', $ular->tingkatBisa->kategori))) : '-' }}</p>
                 <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.venom_type') }}</p>
-                <p class="text-sm text-gray-600">{{ $ular->tingkatBisa?->tipe_racun ?? '-' }}</p>
+                <p class="text-sm text-gray-600">{{ $ular->tingkatBisa?->tipe_racun ? __('ui.venom_type_values.'.$ular->tingkatBisa->tipe_racun) : '-' }}</p>
             </div>
             <div>
                 <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.conservation') }}</h2>
@@ -45,10 +42,10 @@
                 <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.reproduction_type') }}</h2>
                 <p class="mt-1 font-medium text-gray-900">{{ $ular->caraBerkembangBiak?->tipe_reproduksi ?? '-' }}</p>
             </div>
-            @if ($ular->deskripsi_umum)
+            @if ($ular->localizedContent('deskripsi_umum'))
                 <div class="sm:col-span-2 lg:col-span-3">
                     <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.description') }}</h2>
-                    <p class="mt-1 whitespace-pre-line text-gray-700">{{ $ular->deskripsi_umum }}</p>
+                    <p class="mt-1 whitespace-pre-line text-gray-700">{{ $ular->localizedContent('deskripsi_umum') }}</p>
                 </div>
             @endif
         </div>
@@ -68,12 +65,26 @@
                 </div>
                 <div>
                     <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.dominant_color') }}</dt>
-                    <dd class="mt-1 text-gray-800">{{ $ular->ciriFisik->warna_dominan ?? '-' }}</dd>
+                    <dd class="mt-1 text-gray-800">{{ $ular->ciriFisik->localizedContent('warna_dominan') ?? '-' }}</dd>
                 </div>
                 <div>
                     <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.body_pattern') }}</dt>
-                    <dd class="mt-1 text-gray-800">{{ $ular->ciriFisik->pola_tubuh ?? '-' }}</dd>
+                    <dd class="mt-1 text-gray-800">{{ $ular->ciriFisik->localizedContent('pola_tubuh') ?? '-' }}</dd>
                 </div>
+                <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.head_shape') }}</dt>
+                    <dd class="mt-1 text-gray-800">{{ $ular->ciriFisik->localizedContent('bentuk_kepala') ?? '-' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.pupil_shape') }}</dt>
+                    <dd class="mt-1 text-gray-800">{{ $ular->ciriFisik->bentuk_pupil ? __('ui.pupil_shape_values.'.$ular->ciriFisik->bentuk_pupil) : '-' }}</dd>
+                </div>
+                @if ($ular->ciriFisik->localizedContent('ciri_khas_lain'))
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.distinctive_features') }}</dt>
+                        <dd class="mt-1 whitespace-pre-line text-gray-800">{{ $ular->ciriFisik->localizedContent('ciri_khas_lain') }}</dd>
+                    </div>
+                @endif
             </dl>
         </section>
     @endif
@@ -81,8 +92,28 @@
     @if ($ular->habitat)
         <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 class="text-lg font-bold text-gray-900">{{ __('ui.snake.habitat') }}</h2>
-            <p class="mt-3 text-sm text-gray-700">{{ $ular->habitat->tipe_habitat }}</p>
-            <p class="mt-1 text-sm text-gray-600">{{ $ular->habitat->wilayah_penyebaran }}</p>
+            <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.habitat_type') }}</dt>
+                    <dd class="mt-1 text-sm text-gray-700">{{ $ular->habitat->localizedContent('tipe_habitat') ?? '-' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.elevation') }}</dt>
+                    <dd class="mt-1 text-sm text-gray-700">{{ $ular->habitat->localizedContent('ketinggian_mdpl') ?? '-' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.activity') }}</dt>
+                    <dd class="mt-1 text-sm text-gray-700">{{ $ular->habitat->aktivitas ? __('ui.activity_values.'.$ular->habitat->aktivitas) : '-' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.primary_diet') }}</dt>
+                    <dd class="mt-1 whitespace-pre-line text-sm text-gray-700">{{ $ular->habitat->localizedContent('makanan_utama') ?? '-' }}</dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{{ __('ui.snake.distribution') }}</dt>
+                    <dd class="mt-1 whitespace-pre-line text-sm text-gray-700">{{ $ular->habitat->localizedContent('wilayah_penyebaran') ?? '-' }}</dd>
+                </div>
+            </dl>
         </section>
     @endif
 
@@ -92,9 +123,9 @@
             <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($ular->galeris as $image)
                     <figure>
-                        <img src="{{ asset($image->url_gambar) }}" alt="{{ $image->caption ?? $ular->nama_lokal }}" class="h-48 w-full rounded-lg object-cover">
-                        @if ($image->caption)
-                            <figcaption class="mt-2 text-sm text-gray-600">{{ $image->caption }}</figcaption>
+                        <img src="{{ asset($image->url_gambar) }}" alt="{{ $ular->display_name }}" class="h-48 w-full rounded-lg object-cover">
+                        @if ($image->localizedContent('caption'))
+                            <figcaption class="mt-2 text-sm text-gray-600">{{ $image->localizedContent('caption') }}</figcaption>
                         @endif
                     </figure>
                 @endforeach

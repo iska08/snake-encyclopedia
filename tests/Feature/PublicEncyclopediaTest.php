@@ -112,7 +112,8 @@ class PublicEncyclopediaTest extends TestCase
 
         $this->assertNotSame($snake->slug, $anotherSnake->slug);
 
-        $this->get(route('encyclopedia.index', ['q' => 'Kobra']))
+        $this->withSession(['locale' => 'id'])
+            ->get(route('encyclopedia.index', ['q' => 'Kobra']))
             ->assertOk()
             ->assertSeeText('Kobra Jawa')
             ->assertDontSeeText('Ular lain');

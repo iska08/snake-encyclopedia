@@ -83,12 +83,13 @@ class ApplicationLanguageTest extends TestCase
             'author_id' => $user->id,
             'nama_lokal' => 'Kobra Jawa',
             'nama_ilmiah' => 'Naja sputatrix',
+            'nama_inggris' => 'Javan Spitting Cobra',
         ]);
 
         $this->get(route('management.ular.show', $snake))
             ->assertOk()
             ->assertSeeText('Species Details')
-            ->assertSeeText('Kobra Jawa')
+            ->assertSeeText('Javan Spitting Cobra')
             ->assertSee(route('management.ular.show', $snake));
 
         $this->get('/management/ular/'.$snake->getKey())

@@ -52,13 +52,15 @@
             <a href="{{ route('encyclopedia.show', ['ular' => $ular->slug]) }}" class="snake-card block overflow-hidden p-4 transition hover:-translate-y-1">
                 <div class="mb-3 h-40 overflow-hidden rounded-lg bg-emerald-950/40">
                     @if ($ular->galeris->isNotEmpty())
-                        <img src="{{ asset($ular->galeris->first()->url_gambar) }}" alt="{{ $ular->nama_lokal }}" class="h-full w-full object-cover">
+                        <img src="{{ asset($ular->galeris->first()->url_gambar) }}" alt="{{ $ular->display_name }}" class="h-full w-full object-cover">
                     @else
                         <div class="flex h-full items-center justify-center text-5xl" aria-hidden="true">🐍</div>
                     @endif
                 </div>
-                <h3 class="text-lg font-bold text-white">{{ $ular->nama_lokal }}</h3>
-                <p class="text-sm italic text-gray-300">{{ $ular->nama_ilmiah }}</p>
+                <h3 class="text-lg font-bold text-white">{{ $ular->display_name }}</h3>
+                @if ($ular->display_name !== $ular->nama_ilmiah)
+                    <p class="text-sm italic text-gray-300">{{ $ular->nama_ilmiah }}</p>
+                @endif
                 <p class="mt-2 text-xs text-gray-400">
                     {{ $ular->tingkatBisa ? __('ui.venom.'.strtolower(str_replace(' ', '_', $ular->tingkatBisa->kategori))) : __('ui.snake.not_recorded') }}
                 </p>
