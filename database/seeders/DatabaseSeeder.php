@@ -13,7 +13,6 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
 
             // Modul Taxonomy
-            Taxonomy\TaksonomiSeeder::class,
             Taxonomy\TingkatBisaSeeder::class,
             Taxonomy\CaraBerkembangBiakSeeder::class,
 
@@ -22,13 +21,6 @@ class DatabaseSeeder extends Seeder
             Education\PenangananGigitanSeeder::class,
 
             // Modul Management Utama
-            Management\UlarSeeder::class,
-            Management\CiriFisikSeeder::class,
-            Management\HabitatSeeder::class,
-            Management\GaleriSeeder::class,
-
-            // Modul Pivot
-            Rescue\UlarAlatRescueSeeder::class,
         ]);
     }
 }
