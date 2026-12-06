@@ -17,9 +17,9 @@ class PenangananGigitanController extends Controller
      */
     public function index(): View
     {
-        $penanganans = PenangananGigitan::with('tingkatBisa')->get();
+        $draftCount = PenangananGigitan::query()->count();
 
-        return view('education.penanganan-gigitan.index', compact('penanganans'));
+        return view('education.penanganan-gigitan.index', compact('draftCount'));
     }
 
     /**

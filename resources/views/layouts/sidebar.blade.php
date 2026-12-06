@@ -35,11 +35,11 @@
                 <span>🔬</span>
                 <span>{{ __('ui.navigation.taxonomy') }}</span>
             </a>
-            <a href="#" class="sidebar-link hover:text-slate-100 hover:bg-slate-800/60">
+            <a href="{{ route('taxonomy.categories-families.index') }}" class="sidebar-link {{ request()->routeIs('taxonomy.categories-families.*') ? 'sidebar-link-active' : 'hover:text-slate-100 hover:bg-slate-800/60' }}">
                 <span>🏷️</span>
                 <span>{{ __('ui.navigation.categories') }}</span>
             </a>
-            <a href="#" class="sidebar-link hover:text-slate-100 hover:bg-slate-800/60">
+            <a href="{{ route('education.penanganan-gigitan.index') }}" class="sidebar-link {{ request()->routeIs('education.penanganan-gigitan.*') ? 'sidebar-link-active' : 'hover:text-slate-100 hover:bg-slate-800/60' }}">
                 <span>🏥</span>
                 <span>{{ __('ui.navigation.first_aid') }}</span>
             </a>

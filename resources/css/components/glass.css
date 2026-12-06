@@ -206,6 +206,26 @@ body.glass-body {
     transform: translateY(0);
 }
 
+.glass-body main input:not([type="hidden"]):not(.border-red-500),
+.glass-body main select:not(.border-red-500),
+.glass-body main textarea:not(.border-red-500) {
+    border-color: rgba(209, 250, 229, 0.2);
+    background-color: rgba(3, 15, 11, 0.5);
+    color: #ecfdf5;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-body main input::placeholder,
+.glass-body main textarea::placeholder {
+    color: rgba(203, 213, 225, 0.55);
+}
+
+.glass-body main select option {
+    color: #ecfdf5;
+    background-color: #0b1d16;
+}
+
 .glass-footer {
     position: relative;
     z-index: 1;

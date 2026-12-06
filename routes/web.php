@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Education\PenangananGigitanController;
 use App\Http\Controllers\EncyclopediaController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\Management\UlarController;
+use App\Http\Controllers\Taxonomy\CategoriesFamiliesController;
 use App\Http\Controllers\Taxonomy\TaksonomiController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +40,9 @@ Route::middleware('auth')->group(function () {
 
     // Route Manajemen Taksonomi
     Route::prefix('taxonomy')->name('taxonomy.')->group(function () {
+        Route::get('/categories-families', [CategoriesFamiliesController::class, 'index'])
+            ->name('categories-families.index');
+
         Route::prefix('taksonomi')->name('taksonomi.')->group(function () {
             // Semua user authenticated bisa melihat
             Route::get('/', [TaksonomiController::class, 'index'])->name('index');
@@ -55,6 +60,9 @@ Route::middleware('auth')->group(function () {
             });
         });
     });
+
+    Route::get('/education/first-aid', [PenangananGigitanController::class, 'index'])
+        ->name('education.penanganan-gigitan.index');
 
     // Manajemen Ular
     Route::prefix('management')->name('management.')->group(function () {

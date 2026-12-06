@@ -1,7 +1,5 @@
-<div>
-    <!-- You must be the change you wish to see in the world. - Mahatma Gandhi -->
-</div>
-@extends('layouts.app')
+@extends('layouts.admin')
+@section('page_title', __('ui.snake.detail_title'))
 
 @section('content')
 <div class="mx-auto max-w-5xl space-y-6">

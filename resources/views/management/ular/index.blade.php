@@ -1,9 +1,10 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+@section('page_title', __('ui.navigation.manage_snakes'))
 @section('content')
 <div class="flex justify-between items-center mb-6">
     <div>
-        <h2 class="text-2xl font-bold text-gray-800">{{ __('ui.snake.list_title') }}</h2>
-        <p class="text-sm text-gray-500">{{ __('ui.snake.list_description') }}</p>
+        <h2 class="text-2xl font-bold text-white">{{ __('ui.snake.list_title') }}</h2>
+        <p class="text-sm text-slate-300">{{ __('ui.snake.list_description') }}</p>
     </div>
     <a href="{{ route('management.ular.create') }}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-medium shadow-sm">
         + {{ __('ui.snake.add') }}

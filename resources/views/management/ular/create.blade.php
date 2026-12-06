@@ -1,4 +1,5 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+@section('page_title', __('ui.snake.create_title'))
 
 @section('content')
 <div class="mx-auto max-w-5xl rounded-xl border border-gray-200 bg-white p-8 shadow-sm">

@@ -10,9 +10,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @vite(['resources/css/dashboard.css', 'resources/css/taxonomy/taksonomi.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex font-['Plus_Jakarta_Sans']">
+<body class="glass-body min-h-screen flex font-['Plus_Jakarta_Sans']">
+    @include('layouts.nature-atmosphere')
     @include('layouts.sidebar')
-    <main class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto">
+    <main class="relative z-10 flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto">
         @include('layouts.header')
         <div class="p-6 md:p-8 space-y-6 flex-1">
             <!-- Title & Create Trigger -->
